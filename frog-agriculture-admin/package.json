@@ -1,7 +1,7 @@
 {
-  "name": "frog",
-  "version": "3.8.0",
-  "description": "青蛙农业平台",
+  "name": "geruiling",
+  "version": "1.0.0",
+  "description": "格汭灵境智慧农业平台",
   "author": "nealtsiao",
   "license": "GPL3.0",
   "scripts": {
@@ -41,8 +41,10 @@
     "@jiaminghi/data-view": "^2.10.0",
     "@riophae/vue-treeselect": "0.4.0",
     "axios": "0.24.0",
+    "cesium": "1.95",
     "clipboard": "2.0.6",
     "codemirror": "^5.65.2",
+    "copy-webpack-plugin": "^6.4.1",
     "core-js": "3.19.1",
     "dhtmlx-gantt": "^8.0.1",
     "echarts": "^5.3.1",

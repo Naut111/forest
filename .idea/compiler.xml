@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="frog-common" />
+        <module name="frog-sip-server" />
+        <module name="frog-quartz" />
+        <module name="frog-finance" />
+        <module name="frog-livestock" />
+        <module name="frog-forestry" />
+        <module name="frog-iot" />
+        <module name="frog-framework" />
+        <module name="frog-generator" />
+        <module name="frog-credential" />
+        <module name="frog-system" />
+        <module name="frog-admin" />
+        <module name="frog-agriculture" />
+        <module name="frog-ai" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="frog" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-admin" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-agriculture" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-ai" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-common" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-credential" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-finance" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-forestry" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-framework" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-generator" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-iot" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-livestock" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-quartz" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-sip-server" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+      <module name="frog-system" options="-bootclasspath D:/Java/jre/lib/rt.jar:D:/Java/jre/lib/jce.jar" />
+    </option>
+  </component>
+</project>

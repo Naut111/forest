@@ -13,6 +13,7 @@ import com.frog.agriculture.mapper.BatchTaskMapper;
 import com.frog.agriculture.domain.BatchTask;
 import com.frog.agriculture.service.IBatchTaskService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 批次任务Service业务层处理
  * 
@@ -46,6 +47,7 @@ public class BatchTaskServiceImpl implements IBatchTaskService
      * @param batchTask 批次任务
      * @return 批次任务
      */
+    @TenantScope(companyAlias = "t")
     @Override
     public List<BatchTask> selectBatchTaskList(BatchTask batchTask)
     {

@@ -35,13 +35,8 @@
       <el-form-item label="地块透明度" prop="drawBoder">
         <el-slider v-model="form.fillOpacity" :step="0.1" :max="1"></el-slider>
       </el-form-item>
-      <!-- <el-form-item>
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
-      </el-form-item> -->
     </el-form>
     <div class="footer">
-
       <el-button type="primary" @click="submitForm" :disabled="!checkPermi(['agriculture:land:edit'])">确 定</el-button>
       <el-button @click="cancel">取 消</el-button>
     </div>
@@ -51,6 +46,7 @@
 <script>
 import {listLand,getLand,delLand,addLand,updateLand,} from "@/api/agriculture/land";
 import { checkPermi} from "@/utils/permission"; // 权限判断函数
+import { addPolygon, flyTo, Cesium } from '@/utils/cesiumMap';
 
 export default {
     name:"LandForm",
@@ -66,6 +62,10 @@ export default {
         path:{
           default:null,
           type:String
+        },
+        viewer: {
+          type: Object,
+          default: null
         }
     },
     data() {
@@ -145,21 +145,28 @@ export default {
                 this.$emit("upDataStyle",response.data)
             });
         },
+        
         /** 提交按钮 */
         submitForm() {
-          this.finishEdit()
-          setTimeout(()=>{
+          this.finishEdit();
+          setTimeout(() => {
             this.$refs["form"].validate((valid) => {
               if (valid) {
                 if (this.form.landId != null) {
                   updateLand(this.form).then((response) => {
                     this.$modal.msgSuccess("修改成功");
-                    this.$emit("Refresh")
+                    this.$emit("Refresh");
+                  });
+                } else {
+                  // 新增地块
+                  addLand(this.form).then((response) => {
+                    this.$modal.msgSuccess("新增成功");
+                    this.$emit("Refresh");
                   });
                 }
               }
             });
-          })
+          });
         },
         cancel(){
           this.$emit("cancel")

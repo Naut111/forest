@@ -8,6 +8,7 @@ import com.frog.agriculture.mapper.PlantMethodMapper;
 import com.frog.agriculture.domain.PlantMethod;
 import com.frog.agriculture.service.IPlantMethodService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 种植方法Service业务层处理
  * 
@@ -38,6 +39,7 @@ public class PlantMethodServiceImpl implements IPlantMethodService
      * @param plantMethod 种植方法
      * @return 种植方法
      */
+    @TenantScope
     @Override
     public List<PlantMethod> selectPlantMethodList(PlantMethod plantMethod)
     {

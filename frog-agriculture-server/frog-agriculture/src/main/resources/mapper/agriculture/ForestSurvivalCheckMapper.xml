@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestSurvivalCheckMapper">
+    <resultMap type="ForestSurvivalCheck" id="ForestSurvivalCheckResult">
+        <result property="checkId" column="check_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="checkDate" column="check_date"/>
+        <result property="totalPlanted" column="total_planted"/>
+        <result property="survivedCount" column="survived_count"/>
+        <result property="survivalRate" column="survival_rate"/>
+        <result property="deadCount" column="dead_count"/>
+        <result property="deathCause" column="death_cause"/>
+        <result property="replantNeeded" column="replant_needed"/>
+        <result property="replantCount" column="replant_count"/>
+        <result property="inspectorName" column="inspector_name"/>
+        <result property="checkImages" column="check_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select check_id, land_id, land_name, check_date, total_planted, survived_count, survival_rate, dead_count, death_cause, replant_needed, replant_count, inspector_name, check_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_survival_check</sql>
+    <select id="selectForestSurvivalCheckList" parameterType="ForestSurvivalCheck" resultMap="ForestSurvivalCheckResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestSurvivalCheckById" parameterType="Long" resultMap="ForestSurvivalCheckResult"><include refid="selectVo"/> where check_id = #{checkId}</select>
+    <select id="selectForestSurvivalCheckByLandId" parameterType="Long" resultMap="ForestSurvivalCheckResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestSurvivalCheck" parameterType="ForestSurvivalCheck" useGeneratedKeys="true" keyProperty="checkId">insert into forest_survival_check<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="checkDate != null">check_date,</if><if test="totalPlanted != null">total_planted,</if><if test="survivedCount != null">survived_count,</if><if test="survivalRate != null">survival_rate,</if><if test="deadCount != null">dead_count,</if><if test="deathCause != null and deathCause != ''">death_cause,</if><if test="replantNeeded != null and replantNeeded != ''">replant_needed,</if><if test="replantCount != null">replant_count,</if><if test="inspectorName != null and inspectorName != ''">inspector_name,</if><if test="checkImages != null and checkImages != ''">check_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="checkDate != null">#{checkDate},</if><if test="totalPlanted != null">#{totalPlanted},</if><if test="survivedCount != null">#{survivedCount},</if><if test="survivalRate != null">#{survivalRate},</if><if test="deadCount != null">#{deadCount},</if><if test="deathCause != null and deathCause != ''">#{deathCause},</if><if test="replantNeeded != null and replantNeeded != ''">#{replantNeeded},</if><if test="replantCount != null">#{replantCount},</if><if test="inspectorName != null and inspectorName != ''">#{inspectorName},</if><if test="checkImages != null and checkImages != ''">#{checkImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestSurvivalCheck" parameterType="ForestSurvivalCheck">update forest_survival_check<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="checkDate != null">check_date = #{checkDate},</if><if test="totalPlanted != null">total_planted = #{totalPlanted},</if><if test="survivedCount != null">survived_count = #{survivedCount},</if><if test="survivalRate != null">survival_rate = #{survivalRate},</if><if test="deadCount != null">dead_count = #{deadCount},</if><if test="deathCause != null">death_cause = #{deathCause},</if><if test="replantNeeded != null">replant_needed = #{replantNeeded},</if><if test="replantCount != null">replant_count = #{replantCount},</if><if test="inspectorName != null">inspector_name = #{inspectorName},</if><if test="checkImages != null">check_images = #{checkImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where check_id = #{checkId}</update>
+    <delete id="deleteForestSurvivalCheckById" parameterType="Long">update forest_survival_check set del_flag = '2' where check_id = #{checkId}</delete>
+    <delete id="deleteForestSurvivalCheckByIds" parameterType="String">update forest_survival_check set del_flag = '2' where check_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

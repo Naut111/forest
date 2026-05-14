@@ -24,6 +24,7 @@
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
     <resultMap type="com.frog.agriculture.model.LandCrop" id="LandCropResult">
         <result property="landId"    column="land_id"    />
@@ -53,7 +54,7 @@
     </resultMap>
 
     <sql id="selectLandVo">
-        select land_id, land_name, land_type, land_area, stroke_weight, stroke_color, stroke_opacity, land_path, fill_color, fill_opacity, current_batch, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_land
+        select land_id, land_name, land_type, land_area, stroke_weight, stroke_color, stroke_opacity, land_path, fill_color, fill_opacity, current_batch, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_land
     </sql>
 
     <select id="selectLandList" parameterType="Land" resultMap="LandResult">
@@ -72,6 +73,8 @@
             <if test="status != null  and status != ''"> and status = #{status}</if>
             <if test="orderNum != null "> and order_num = #{orderNum}</if>
             and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
     <select id="selectLandCropList" parameterType="Land" resultMap="LandCropResult">
@@ -85,6 +88,7 @@
             <if test="landType != null  and landType != ''"> and l.land_type = #{landType}</if>
             <if test="landArea != null and landArea != '' "> and l.land_area = #{landArea}</if>
             and l.del_flag = 0
+            ${params.tenantScope}
         </where>
         GROUP BY l.land_id
         <trim prefix="HAVING"  prefixOverrides="AND">
@@ -121,7 +125,8 @@
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null and delFlag != ''">del_flag,</if>
-        </trim>
+            <if test="companyId != null">company_id,</if>
+         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="landName != null and landName != ''">#{landName},</if>
             <if test="landType != null and landType != ''">#{landType},</if>
@@ -141,7 +146,8 @@
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
-        </trim>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
     </insert>
 
     <update id="updateLand" parameterType="Land">
@@ -165,6 +171,7 @@
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where land_id = #{landId}
     </update>

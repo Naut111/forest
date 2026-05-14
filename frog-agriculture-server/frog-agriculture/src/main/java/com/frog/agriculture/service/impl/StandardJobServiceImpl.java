@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.StandardJobMapper;
 import com.frog.agriculture.domain.StandardJob;
 import com.frog.agriculture.service.IStandardJobService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 标准作业任务Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class StandardJobServiceImpl implements IStandardJobService
      * @param standardJob 标准作业任务
      * @return 标准作业任务
      */
+    @TenantScope
     @Override
     public List<StandardJob> selectStandardJobList(StandardJob standardJob)
     {

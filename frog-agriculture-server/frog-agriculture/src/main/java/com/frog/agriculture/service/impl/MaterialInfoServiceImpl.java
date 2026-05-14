@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.MaterialInfoMapper;
 import com.frog.agriculture.domain.MaterialInfo;
 import com.frog.agriculture.service.IMaterialInfoService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 农资信息Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class MaterialInfoServiceImpl implements IMaterialInfoService
      * @param materialInfo 农资信息
      * @return 农资信息
      */
+    @TenantScope
     @Override
     public List<MaterialInfo> selectMaterialInfoList(MaterialInfo materialInfo)
     {

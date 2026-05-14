@@ -4,7 +4,7 @@ import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 溯源码查询记录对象 agriculture_trace_record
@@ -13,7 +13,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @date 2023-08-07
  */
 @Data
-public class TraceRecord extends BaseEntity
+public class TraceRecord extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

@@ -2,7 +2,7 @@ package com.frog.agriculture.domain;
 
 import lombok.Data;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 基地信息对象 agriculture_baseinfo
@@ -11,7 +11,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @date 2023-05-13
  */
 @Data
-public class Baseinfo extends BaseEntity
+public class Baseinfo extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

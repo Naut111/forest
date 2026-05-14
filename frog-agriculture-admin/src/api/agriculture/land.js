@@ -37,8 +37,10 @@ export function updateLand(data) {
 
 // 删除地块
 export function delLand(landId) {
+  // 将单个 ID 转换为数组格式，与后端接口保持一致
+  const landIds = Array.isArray(landId) ? landId : [landId];
   return request({
-    url: '/agriculture/land/' + landId,
+    url: '/agriculture/land/' + landIds.join(','),
     method: 'delete'
   })
 }

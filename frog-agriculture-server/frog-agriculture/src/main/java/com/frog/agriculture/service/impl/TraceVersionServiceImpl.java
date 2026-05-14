@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.TraceVersionMapper;
 import com.frog.agriculture.domain.TraceVersion;
 import com.frog.agriculture.service.ITraceVersionService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 溯源版本Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class TraceVersionServiceImpl implements ITraceVersionService
      * @param traceVersion 溯源版本
      * @return 溯源版本
      */
+    @TenantScope
     @Override
     public List<TraceVersion> selectTraceVersionList(TraceVersion traceVersion)
     {

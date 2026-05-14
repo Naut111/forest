@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.CostMaterialMapper;
 import com.frog.agriculture.domain.CostMaterial;
 import com.frog.agriculture.service.ICostMaterialService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 农资用量Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class CostMaterialServiceImpl implements ICostMaterialService
      * @param costMaterial 农资用量
      * @return 农资用量
      */
+    @TenantScope
     @Override
     public List<CostMaterial> selectCostMaterialList(CostMaterial costMaterial)
     {

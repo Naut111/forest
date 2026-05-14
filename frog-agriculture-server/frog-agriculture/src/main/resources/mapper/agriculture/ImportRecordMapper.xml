@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ImportRecordMapper">
+    
+    <resultMap type="ImportRecord" id="ImportRecordResult">
+        <result property="id"    column="id"    />
+        <result property="fileName"    column="file_name"    />
+        <result property="fileType"    column="file_type"    />
+        <result property="fileSize"    column="file_size"    />
+        <result property="targetTable"    column="target_table"    />
+        <result property="totalRows"    column="total_rows"    />
+        <result property="successRows"    column="success_rows"    />
+        <result property="failedRows"    column="failed_rows"    />
+        <result property="status"    column="status"    />
+        <result property="errorLog"    column="error_log"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectImportRecordVo">
+        select id, file_name, file_type, file_size, target_table, total_rows, success_rows, failed_rows, status, error_log, create_by, create_time from agriculture_import_record
+    </sql>
+
+    <select id="selectImportRecordList" parameterType="ImportRecord" resultMap="ImportRecordResult">
+        <include refid="selectImportRecordVo"/>
+        <where>  
+            <if test="fileName != null  and fileName != ''"> and file_name like concat('%', #{fileName}, '%')</if>
+            <if test="fileType != null  and fileType != ''"> and file_type = #{fileType}</if>
+            <if test="targetTable != null  and targetTable != ''"> and target_table = #{targetTable}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and create_time between #{params.beginCreateTime} and #{params.endCreateTime}</if>
+        </where>
+        order by create_time desc
+    </select>
+    
+    <select id="selectImportRecordById" parameterType="Long" resultMap="ImportRecordResult">
+        <include refid="selectImportRecordVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertImportRecord" parameterType="ImportRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into agriculture_import_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="fileName != null and fileName != ''">file_name,</if>
+            <if test="fileType != null">file_type,</if>
+            <if test="fileSize != null">file_size,</if>
+            <if test="targetTable != null">target_table,</if>
+            <if test="totalRows != null">total_rows,</if>
+            <if test="successRows != null">success_rows,</if>
+            <if test="failedRows != null">failed_rows,</if>
+            <if test="status != null">status,</if>
+            <if test="errorLog != null">error_log,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="fileName != null and fileName != ''">#{fileName},</if>
+            <if test="fileType != null">#{fileType},</if>
+            <if test="fileSize != null">#{fileSize},</if>
+            <if test="targetTable != null">#{targetTable},</if>
+            <if test="totalRows != null">#{totalRows},</if>
+            <if test="successRows != null">#{successRows},</if>
+            <if test="failedRows != null">#{failedRows},</if>
+            <if test="status != null">#{status},</if>
+            <if test="errorLog != null">#{errorLog},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateImportRecord" parameterType="ImportRecord">
+        update agriculture_import_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fileName != null and fileName != ''">file_name = #{fileName},</if>
+            <if test="fileType != null">file_type = #{fileType},</if>
+            <if test="fileSize != null">file_size = #{fileSize},</if>
+            <if test="targetTable != null">target_table = #{targetTable},</if>
+            <if test="totalRows != null">total_rows = #{totalRows},</if>
+            <if test="successRows != null">success_rows = #{successRows},</if>
+            <if test="failedRows != null">failed_rows = #{failedRows},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="errorLog != null">error_log = #{errorLog},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteImportRecordById" parameterType="Long">
+        delete from agriculture_import_record where id = #{id}
+    </delete>
+
+    <delete id="deleteImportRecordByIds" parameterType="String">
+        delete from agriculture_import_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

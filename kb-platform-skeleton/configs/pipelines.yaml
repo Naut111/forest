@@ -1,0 +1,79 @@
+version: 2
+
+# Pipeline SSOT: 定义检索流水线版本 + 灰度路由规则
+
+pipelines:
+  - id: default_v1
+    description: 默认流水线（fusion + model rerank + ragflow hybrid）
+    fusion:
+      per_source_topk_multiplier: 5
+      alpha: 0.6
+      source_weights:
+        ragflow: 1.0
+        ultrarag: 0.95
+        mcp: 0.6
+      max_per_doc: 3
+      quote_prefix_chars: 80
+      adjacent_chunk_gap: 1
+      doc_collapse: true
+    rerank:
+      mode: model
+      alpha: 0.5
+      max_items: 30
+    ragflow:
+      hybrid_enabled: true
+
+  - id: exp_v2
+    description: 实验流水线（更激进的融合与更强 rerank 参与度）
+    fusion:
+      per_source_topk_multiplier: 4
+      alpha: 0.6
+      source_weights:
+        ragflow: 1.0
+        ultrarag: 1.0
+        mcp: 0.55
+      max_per_doc: 3
+      quote_prefix_chars: 100
+      adjacent_chunk_gap: 2
+      doc_collapse: true
+    rerank:
+      mode: lexical
+      alpha: 0.6
+      max_items: 80
+    ragflow:
+      hybrid_enabled: true
+
+  - id: exp_model_rerank
+    description: 模型重排实验流水线（接入外部 rerank 服务）
+    fusion:
+      per_source_topk_multiplier: 4
+      alpha: 0.5
+      source_weights:
+        ragflow: 1.0
+        ultrarag: 1.0
+        mcp: 0.6
+      max_per_doc: 3
+      adjacent_chunk_gap: 1
+      doc_collapse: true
+    rerank:
+      mode: model
+      alpha: 0.5
+      max_items: 30
+      model_url: ${KB_RERANK_MODEL_URL}
+      model_name: ${KB_RERANK_MODEL_NAME}
+    ragflow:
+      hybrid_enabled: true
+
+routing:
+  default_pipeline: default_v1
+  rules:
+    - match:
+        tenant_id: t_demo
+      pipeline: exp_v2
+      rollout: 0.10
+
+    - match:
+        namespace: kb.digital_economy
+      pipeline: exp_v2
+      rollout: 1.0
+

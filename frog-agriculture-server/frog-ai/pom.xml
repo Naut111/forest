@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>frog</artifactId>
+        <groupId>com.frog</groupId>
+        <version>3.8.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>frog-ai</artifactId>
+
+    <description>
+        AI智能模块 - 智能问答助手与数据分析
+    </description>
+
+    <dependencies>
+
+        <!-- 通用工具-->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-common</artifactId>
+        </dependency>
+
+        <!-- 框架核心 -->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-framework</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>1.6.2</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- OkHttp for AI API calls (use Spring Boot managed version) -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+        </dependency>
+
+        <!-- IoT模块 - 设备、日志、告警服务 -->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-iot</artifactId>
+        </dependency>
+
+        <!-- 农业模块 - 地块、批次、基地服务 -->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-agriculture</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

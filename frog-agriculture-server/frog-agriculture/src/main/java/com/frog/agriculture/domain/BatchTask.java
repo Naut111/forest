@@ -3,7 +3,7 @@ package com.frog.agriculture.domain;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 import  lombok.Data;
 
 /**
@@ -13,7 +13,7 @@ import  lombok.Data;
  * @date 2023-05-30
  */
 @Data
-public class BatchTask extends BaseEntity
+public class BatchTask extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

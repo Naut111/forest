@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.forestry.mapper.ForestryMaterialMapper">
+
+    <resultMap type="ForestryMaterial" id="ForestryMaterialResult">
+        <result property="materialId"    column="material_id"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="specification"    column="specification"    />
+        <result property="unit"    column="unit"    />
+        <result property="stockQuantity"    column="stock_quantity"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="supplier"    column="supplier"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="companyId"    column="company_id"    />
+    </resultMap>
+
+    <sql id="selectForestryMaterialVo">
+        select material_id, material_name, material_type, specification, unit, stock_quantity, unit_price, supplier, remark, status, create_by, create_time, update_by, update_time, company_id from forestry_material
+    </sql>
+
+    <select id="selectForestryMaterialList" parameterType="ForestryMaterial" resultMap="ForestryMaterialResult">
+        <include refid="selectForestryMaterialVo"/>
+        <where>
+            <if test="materialName != null  and materialName != ''"> and material_name like concat('%', #{materialName}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and material_type = #{materialType}</if>
+            <if test="specification != null  and specification != ''"> and specification = #{specification}</if>
+            <if test="unit != null  and unit != ''"> and unit = #{unit}</if>
+            <if test="stockQuantity != null "> and stock_quantity = #{stockQuantity}</if>
+            <if test="unitPrice != null "> and unit_price = #{unitPrice}</if>
+            <if test="supplier != null  and supplier != ''"> and supplier like concat('%', #{supplier}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+
+            ${params.tenantScope}
+        </where>
+    </select>
+
+    <select id="selectForestryMaterialByMaterialId" parameterType="Long" resultMap="ForestryMaterialResult">
+        <include refid="selectForestryMaterialVo"/>
+        where material_id = #{materialId}
+    </select>
+
+    <insert id="insertForestryMaterial" parameterType="ForestryMaterial" useGeneratedKeys="true" keyProperty="materialId">
+        insert into forestry_material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="materialName != null and materialName != ''">material_name,</if>
+            <if test="materialType != null and materialType != ''">material_type,</if>
+            <if test="specification != null and specification != ''">specification,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="stockQuantity != null">stock_quantity,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="supplier != null and supplier != ''">supplier,</if>
+            <if test="remark != null">remark,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="materialName != null and materialName != ''">#{materialName},</if>
+            <if test="materialType != null and materialType != ''">#{materialType},</if>
+            <if test="specification != null and specification != ''">#{specification},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="stockQuantity != null">#{stockQuantity},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="supplier != null and supplier != ''">#{supplier},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateForestryMaterial" parameterType="ForestryMaterial">
+        update forestry_material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialName != null and materialName != ''">material_name = #{materialName},</if>
+            <if test="materialType != null and materialType != ''">material_type = #{materialType},</if>
+            <if test="specification != null and specification != ''">specification = #{specification},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="stockQuantity != null">stock_quantity = #{stockQuantity},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="supplier != null and supplier != ''">supplier = #{supplier},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+        </trim>
+        where material_id = #{materialId}
+    </update>
+
+    <delete id="deleteForestryMaterialByMaterialId" parameterType="Long">
+        delete from forestry_material where material_id = #{materialId}
+    </delete>
+
+    <delete id="deleteForestryMaterialByMaterialIds" parameterType="String">
+        delete from forestry_material where material_id in
+        <foreach item="materialId" collection="array" open="(" separator="," close=")">
+            #{materialId}
+        </foreach>
+    </delete>
+</mapper>

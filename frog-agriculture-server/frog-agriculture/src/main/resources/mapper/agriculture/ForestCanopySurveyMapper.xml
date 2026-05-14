@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestCanopySurveyMapper">
+    <resultMap type="ForestCanopySurvey" id="ForestCanopySurveyResult">
+        <result property="surveyId" column="survey_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="surveyDate" column="survey_date"/>
+        <result property="canopyDensity" column="canopy_density"/>
+        <result property="surveyMethod" column="survey_method"/>
+        <result property="sampleCount" column="sample_count"/>
+        <result property="avgCanopyDensity" column="avg_canopy_density"/>
+        <result property="canopyClosure" column="canopy_closure"/>
+        <result property="inspectorName" column="inspector_name"/>
+        <result property="surveyImages" column="survey_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select survey_id, land_id, land_name, survey_date, canopy_density, survey_method, sample_count, avg_canopy_density, canopy_closure, inspector_name, survey_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_canopy_survey</sql>
+    <select id="selectForestCanopySurveyList" parameterType="ForestCanopySurvey" resultMap="ForestCanopySurveyResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestCanopySurveyById" parameterType="Long" resultMap="ForestCanopySurveyResult"><include refid="selectVo"/> where survey_id = #{surveyId}</select>
+    <select id="selectForestCanopySurveyByLandId" parameterType="Long" resultMap="ForestCanopySurveyResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestCanopySurvey" parameterType="ForestCanopySurvey" useGeneratedKeys="true" keyProperty="surveyId">insert into forest_canopy_survey<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="surveyDate != null">survey_date,</if><if test="canopyDensity != null">canopy_density,</if><if test="surveyMethod != null and surveyMethod != ''">survey_method,</if><if test="sampleCount != null">sample_count,</if><if test="avgCanopyDensity != null">avg_canopy_density,</if><if test="canopyClosure != null">canopy_closure,</if><if test="inspectorName != null and inspectorName != ''">inspector_name,</if><if test="surveyImages != null and surveyImages != ''">survey_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="surveyDate != null">#{surveyDate},</if><if test="canopyDensity != null">#{canopyDensity},</if><if test="surveyMethod != null and surveyMethod != ''">#{surveyMethod},</if><if test="sampleCount != null">#{sampleCount},</if><if test="avgCanopyDensity != null">#{avgCanopyDensity},</if><if test="canopyClosure != null">#{canopyClosure},</if><if test="inspectorName != null and inspectorName != ''">#{inspectorName},</if><if test="surveyImages != null and surveyImages != ''">#{surveyImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestCanopySurvey" parameterType="ForestCanopySurvey">update forest_canopy_survey<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="surveyDate != null">survey_date = #{surveyDate},</if><if test="canopyDensity != null">canopy_density = #{canopyDensity},</if><if test="surveyMethod != null">survey_method = #{surveyMethod},</if><if test="sampleCount != null">sample_count = #{sampleCount},</if><if test="avgCanopyDensity != null">avg_canopy_density = #{avgCanopyDensity},</if><if test="canopyClosure != null">canopy_closure = #{canopyClosure},</if><if test="inspectorName != null">inspector_name = #{inspectorName},</if><if test="surveyImages != null">survey_images = #{surveyImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where survey_id = #{surveyId}</update>
+    <delete id="deleteForestCanopySurveyById" parameterType="Long">update forest_canopy_survey set del_flag = '2' where survey_id = #{surveyId}</delete>
+    <delete id="deleteForestCanopySurveyByIds" parameterType="String">update forest_canopy_survey set del_flag = '2' where survey_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

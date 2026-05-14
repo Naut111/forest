@@ -20,10 +20,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectTraceRecordVo">
-        select record_id, trace_code, query_date, query_address, query_coordinate,query_city,city_code, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_trace_record
+        select record_id, trace_code, query_date, query_address, query_coordinate,query_city,city_code, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_trace_record
     </sql>
 
     <select id="selectTraceRecordList" parameterType="TraceRecord" resultMap="TraceRecordResult">
@@ -34,6 +35,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="queryAddress != null  and queryAddress != ''"> and query_address like concat('%', #{queryAddress}, '%')</if>
             <if test="queryCity != null  and queryCity != ''"> and query_city = #{queryCity}</if>
 and del_flag = 0 ORDER BY query_date ASC
+        
+            ${params.tenantScope}
         </where>
     </select>
     
@@ -60,6 +63,7 @@ and del_flag = 0 ORDER BY query_date ASC
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="sellproId != null and sellproId != ''">#{sellproId},</if>
@@ -77,6 +81,7 @@ and del_flag = 0 ORDER BY query_date ASC
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
          </trim>
     </insert>
 
@@ -97,6 +102,7 @@ and del_flag = 0 ORDER BY query_date ASC
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where record_id = #{recordId}
     </update>

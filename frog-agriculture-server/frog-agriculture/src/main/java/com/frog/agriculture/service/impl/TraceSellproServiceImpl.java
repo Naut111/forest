@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.TraceSellproMapper;
 import com.frog.agriculture.domain.TraceSellpro;
 import com.frog.agriculture.service.ITraceSellproService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 溯源产品Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class TraceSellproServiceImpl implements ITraceSellproService
      * @param traceSellpro 溯源产品
      * @return 溯源产品
      */
+    @TenantScope
     @Override
     public List<TraceSellpro> selectTraceSellproList(TraceSellpro traceSellpro)
     {

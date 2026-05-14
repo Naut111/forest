@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestVolumeEstimationMapper">
+    <resultMap type="ForestVolumeEstimation" id="ForestVolumeEstimationResult">
+        <result property="estimationId" column="estimation_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="estimationDate" column="estimation_date"/>
+        <result property="estimationMethod" column="estimation_method"/>
+        <result property="sampleCount" column="sample_count"/>
+        <result property="avgHeight" column="avg_height"/>
+        <result property="avgDbh" column="avg_dbh"/>
+        <result property="standDensity" column="stand_density"/>
+        <result property="totalVolume" column="total_volume"/>
+        <result property="unitVolume" column="unit_volume"/>
+        <result property="inspectorName" column="inspector_name"/>
+        <result property="estimationImages" column="estimation_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select estimation_id, land_id, land_name, estimation_date, estimation_method, sample_count, avg_height, avg_dbh, stand_density, total_volume, unit_volume, inspector_name, estimation_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_volume_estimation</sql>
+    <select id="selectForestVolumeEstimationList" parameterType="ForestVolumeEstimation" resultMap="ForestVolumeEstimationResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestVolumeEstimationById" parameterType="Long" resultMap="ForestVolumeEstimationResult"><include refid="selectVo"/> where estimation_id = #{estimationId}</select>
+    <select id="selectForestVolumeEstimationByLandId" parameterType="Long" resultMap="ForestVolumeEstimationResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestVolumeEstimation" parameterType="ForestVolumeEstimation" useGeneratedKeys="true" keyProperty="estimationId">insert into forest_volume_estimation<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="estimationDate != null">estimation_date,</if><if test="estimationMethod != null and estimationMethod != ''">estimation_method,</if><if test="sampleCount != null">sample_count,</if><if test="avgHeight != null">avg_height,</if><if test="avgDbh != null">avg_dbh,</if><if test="standDensity != null">stand_density,</if><if test="totalVolume != null">total_volume,</if><if test="unitVolume != null">unit_volume,</if><if test="inspectorName != null and inspectorName != ''">inspector_name,</if><if test="estimationImages != null and estimationImages != ''">estimation_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="estimationDate != null">#{estimationDate},</if><if test="estimationMethod != null and estimationMethod != ''">#{estimationMethod},</if><if test="sampleCount != null">#{sampleCount},</if><if test="avgHeight != null">#{avgHeight},</if><if test="avgDbh != null">#{avgDbh},</if><if test="standDensity != null">#{standDensity},</if><if test="totalVolume != null">#{totalVolume},</if><if test="unitVolume != null">#{unitVolume},</if><if test="inspectorName != null and inspectorName != ''">#{inspectorName},</if><if test="estimationImages != null and estimationImages != ''">#{estimationImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestVolumeEstimation" parameterType="ForestVolumeEstimation">update forest_volume_estimation<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="estimationDate != null">estimation_date = #{estimationDate},</if><if test="estimationMethod != null">estimation_method = #{estimationMethod},</if><if test="sampleCount != null">sample_count = #{sampleCount},</if><if test="avgHeight != null">avg_height = #{avgHeight},</if><if test="avgDbh != null">avg_dbh = #{avgDbh},</if><if test="standDensity != null">stand_density = #{standDensity},</if><if test="totalVolume != null">total_volume = #{totalVolume},</if><if test="unitVolume != null">unit_volume = #{unitVolume},</if><if test="inspectorName != null">inspector_name = #{inspectorName},</if><if test="estimationImages != null">estimation_images = #{estimationImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where estimation_id = #{estimationId}</update>
+    <delete id="deleteForestVolumeEstimationById" parameterType="Long">update forest_volume_estimation set del_flag = '2' where estimation_id = #{estimationId}</delete>
+    <delete id="deleteForestVolumeEstimationByIds" parameterType="String">update forest_volume_estimation set del_flag = '2' where estimation_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

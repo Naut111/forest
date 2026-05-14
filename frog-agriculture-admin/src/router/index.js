@@ -65,19 +65,19 @@ export const constantRoutes = [
     component: (resolve) => require(['@/views/error/401'], resolve),
     hidden: true
   },
-  //XXX:修改首页的路由
-//   {
-//     path: '',
-//     component: Layout,
-//     children: [
-//       {
-//         path: 'index',
-//         component: (resolve) => require(['@/views/index'], resolve),
-//         name: 'Index',
-//         meta: { title: '首页', icon: 'dashboard', affix: true }
-//       }
-//     ]
-//   },
+    {
+        path: '',
+        component: Layout,
+        redirect: 'index',
+        children: [
+            {
+                path: 'index',
+                component: (resolve) => require(['@/views/index'], resolve),
+                name: 'Index',
+                meta: { title: '首页', icon: 'dashboard', affix: true }
+            }
+        ]
+    },
   {
     path: '/user',
     component: Layout,
@@ -180,6 +180,19 @@ export const constantRoutes = [
     //     name: 'DeviceView',
     //     meta: { title: '查看设备设备', activeMenu: '/iot/device-view', noCache: true}
     //   },
+    ]
+  },
+  {
+    path: '/agriculture',
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: 'search',
+        component: (resolve) => require(['@/views/agriculture/search/index'], resolve),
+        name: 'AgricultureSearch',
+        meta: { title: '农业知识库检索', icon: 'search', activeMenu: '/agriculture/import' }
+      }
     ]
   }
 ]

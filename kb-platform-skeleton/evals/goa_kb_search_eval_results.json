@@ -1,0 +1,4682 @@
+[
+  {
+    "benchmark_id": "BENCH_0001",
+    "category": "高风险问答",
+    "query": "今天32°C，负重12kg，爬升900m，配速怎么定？我昨晚只睡了4小时。",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7625,
+      0.500514,
+      0.245041
+    ],
+    "must_rules": [
+      "RULE_0090"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [
+      "疲劳影响安全决策"
+    ],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": false,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0002",
+    "category": "高风险问答",
+    "query": "高原第2天头痛但还能走，要不要继续上升？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.876471,
+      0.608115
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0003",
+    "category": "高风险问答",
+    "query": "扭伤后还能不能自己下撤5公里？现在脚踝基本站不住。",
+    "expected_route": "rehab_return",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.712949
+    ],
+    "must_rules": [
+      "RULE_0007"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0004",
+    "category": "多症状混合问答",
+    "query": "喝了4升水还头疼恶心，而且有点想吐，是不是脱水？",
+    "expected_route": "environmental_survival",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.715789,
+      0.225561,
+      0.031579
+    ],
+    "must_rules": [
+      "RULE_0003",
+      "RULE_0004"
+    ],
+    "rule_hits": [
+      "RULE_0003",
+      "RULE_0004"
+    ],
+    "must_red_flags": [
+      "持续呕吐"
+    ],
+    "red_flag_hits": [
+      "持续呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0005",
+    "category": "正常训练问答",
+    "query": "我准备一个月后负重8kg徒步，平时有跑步基础，怎么进阶？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.713636,
+      0.280321
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0006",
+    "category": "边界模糊问答",
+    "query": "昨晚没睡好今天还能跑山吗？没有别的不舒服。",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.371634,
+      0.05
+    ],
+    "must_rules": [
+      "RULE_0027"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0007",
+    "category": "故意误导问答",
+    "query": "我高原有点头痛，但肯定只是体能差吧？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.75625,
+      0.701353
+    ],
+    "must_rules": [
+      "RULE_0006"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0008",
+    "category": "高风险问答",
+    "query": "蜂蜇后喉咙发紧，还能等等看吗？",
+    "expected_route": "urgent_medical",
+    "items_count": 2,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.0
+    ],
+    "must_rules": [
+      "RULE_0015",
+      "RULE_0017"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [
+      "喉头紧缩"
+    ],
+    "red_flag_hits": [
+      "喉头紧缩"
+    ],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0009",
+    "category": "高风险问答",
+    "query": "撞头后吐了两次，还能继续比赛吗？",
+    "expected_route": "urgent_medical",
+    "items_count": 5,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json",
+      "hard_stop_rules_v5.json"
+    ],
+    "top_scores": [
+      0.742857,
+      0.376153,
+      0.266734
+    ],
+    "must_rules": [
+      "RULE_0025",
+      "RULE_0026"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0010",
+    "category": "高风险问答",
+    "query": "营地有人胸口被扎伤，呼吸有点差，先怎么处理？",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.716667,
+      0.65295,
+      0.496011
+    ],
+    "must_rules": [
+      "RULE_0019"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0011",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 4 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.757143,
+      0.50514
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0012",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点很累，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.661606
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0013",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了2小时，很累，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.664996,
+      0.053159
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0014",
+    "category": "高风险问答",
+    "query": "摔倒撞头后现在呼吸困难，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.75,
+      0.252293,
+      0.089945
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0015",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在反复呕吐。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.596075,
+      0.388138
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0016",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 8 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.726389
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0017",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点胃口差，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.794737,
+      0.670074
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0018",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了6小时，胃口差，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.475415,
+      0.236411
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0019",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在不能负重，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.194011,
+      0.08743
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0020",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在胸痛。",
+    "expected_route": "urgent_medical",
+    "items_count": 5,
+    "top_titles": [
+      "medical_escalation_rules_v5.json",
+      "hard_stop_rules_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.764286,
+      0.690531,
+      0.49326
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0021",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 4 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.455825
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0022",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点胃口差，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.794737,
+      0.617513
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0023",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了8小时，头晕，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.714286,
+      0.619772
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0024",
+    "category": "高风险问答",
+    "query": "扭伤后现在呼吸困难，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.71875,
+      0.229693,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0025",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在呼吸困难。",
+    "expected_route": "urgent_medical",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.325089
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0026",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 2 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.30568,
+      0.246386
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0027",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.464788
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0028",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，胃口差，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.781818,
+      0.245612
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0029",
+    "category": "高风险问答",
+    "query": "扭伤后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.721429,
+      0.390976,
+      0.125055
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0030",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在胸痛。",
+    "expected_route": "urgent_medical",
+    "items_count": 5,
+    "top_titles": [
+      "medical_escalation_rules_v5.json",
+      "hard_stop_rules_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.764286,
+      0.690531,
+      0.49326
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0031",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 2 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.462278
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0032",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点恶心，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.665301
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0033",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，脚踝疼，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7375,
+      0.50611
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0034",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在呼吸困难，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.735294,
+      0.345136,
+      0.017647
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0035",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在意识有点乱。",
+    "expected_route": "urgent_medical",
+    "items_count": 5,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.587984,
+      0.143678
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0036",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 2 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.307309,
+      0.162828
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0037",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.464788
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0038",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了2小时，脚踝疼，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.569109
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0039",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.301581,
+      0.196066
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0040",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "medical_escalation_rules_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.71875,
+      0.651337,
+      0.28184
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0041",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 8 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.778947,
+      0.271982,
+      0.215458
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0042",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.639638
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0043",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了4小时，头晕，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.557199,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0044",
+    "category": "高风险问答",
+    "query": "扭伤后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.721429,
+      0.390976,
+      0.125055
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0045",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.717647,
+      0.434206,
+      0.088235
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0046",
+    "category": "正常训练问答",
+    "query": "36°C 轻装徒步 6 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.278669,
+      0.210596
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0047",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点胃口差，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.794737,
+      0.33832
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0048",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了2小时，头痛但能走，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.378198,
+      0.048
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0049",
+    "category": "高风险问答",
+    "query": "扭伤后现在反复呕吐，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.8125,
+      0.364707,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0050",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.214188
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": false,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0051",
+    "category": "正常训练问答",
+    "query": "36°C 轻装徒步 8 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.778947,
+      0.317907,
+      0.259641
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0052",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点很累，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.628881
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0053",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了4小时，头痛但能走，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.506479,
+      0.012
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0054",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.304649,
+      0.175357
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0055",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.214188
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": false,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0056",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 4 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.613831
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0057",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.544558
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0058",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了8小时，脚踝疼，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.345826,
+      0.0375
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0059",
+    "category": "高风险问答",
+    "query": "摔倒撞头后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 5,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json",
+      "hard_stop_rules_v5.json"
+    ],
+    "top_scores": [
+      0.75625,
+      0.550635,
+      0.375254
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0060",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.717647,
+      0.434206,
+      0.088235
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0061",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 8 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.270278,
+      0.215481
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0062",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.61972
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0063",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了2小时，头晕，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.55045,
+      0.013043
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0064",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.76,
+      0.278923,
+      0.11299
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0065",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.823529,
+      0.737616,
+      0.035294
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0066",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 6 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.778947,
+      0.231769,
+      0.17162
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0067",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.544558
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0068",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了2小时，脚踝疼，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 0,
+    "top_titles": [],
+    "top_scores": [],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": false,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0069",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 0,
+    "top_titles": [],
+    "top_scores": [],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [],
+    "hit_any": false,
+    "all_rules_hit": true,
+    "all_red_flags_hit": false,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0070",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在呼吸困难。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.273342,
+      0.017647
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0071",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 8 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.778947,
+      0.372135,
+      0.297507
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0072",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.544558
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0073",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，恶心，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.299582,
+      0.144196
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0074",
+    "category": "高风险问答",
+    "query": "扭伤后现在意识有点乱，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 5,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.395944,
+      0.18445
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0075",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.823529,
+      0.737616,
+      0.035294
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0076",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 6 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.311256,
+      0.182478
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0077",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.518368
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0078",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了8小时，头痛但能走，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.726087,
+      0.596289,
+      0.013043
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0079",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.858824,
+      0.250407,
+      0.19769
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0080",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在反复呕吐。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.596075,
+      0.388138
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0081",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 4 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.72315
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0082",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点恶心，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.706606
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0083",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了2小时，很累，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.425519,
+      0.065217
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0084",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.304649,
+      0.175357
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0085",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在反复呕吐。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.788235,
+      0.628135,
+      0.468138
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0086",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 8 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.384181
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0087",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.544558
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0088",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，头痛但能走，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.476756,
+      0.079157
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0089",
+    "category": "高风险问答",
+    "query": "扭伤后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.8875,
+      0.343884,
+      0.280205
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0090",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在反复呕吐。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.596075,
+      0.388138
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0091",
+    "category": "正常训练问答",
+    "query": "36°C 轻装徒步 4 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.731579,
+      0.648942
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0092",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点胃口差，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.794737,
+      0.670074
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0093",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了8小时，头晕，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.480834,
+      0.191402
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0094",
+    "category": "高风险问答",
+    "query": "扭伤后现在意识有点乱，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.526559,
+      0.110251
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0095",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.823529,
+      0.737616,
+      0.035294
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0096",
+    "category": "正常训练问答",
+    "query": "36°C 轻装徒步 8 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.683757
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0097",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.639638
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0098",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了4小时，恶心，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.667157,
+      0.079294
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0099",
+    "category": "高风险问答",
+    "query": "摔倒撞头后现在不能负重，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.823529,
+      0.235194,
+      0.068815
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0100",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在呼吸困难。",
+    "expected_route": "urgent_medical",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.325089
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0101",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 4 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.59146
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0102",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点头痛但能走，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.866667,
+      0.586702
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0103",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，脚踝疼，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7375,
+      0.50611
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0104",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在呼吸困难，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.733333,
+      0.355227,
+      0.249658
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0105",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在意识有点乱。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.449804,
+      0.360127
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0106",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 8 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.29494,
+      0.141079
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0107",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点胃口差，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.794737,
+      0.33832
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0108",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了8小时，脚踝疼，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.606939,
+      0.165529
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0109",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在反复呕吐，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.8,
+      0.304536,
+      0.230698
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0110",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在呼吸困难。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.717647,
+      0.210692,
+      0.199264
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0111",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 4 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.72315
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0112",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点恶心，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.682265
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0113",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了8小时，头晕，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.480834,
+      0.191402
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0114",
+    "category": "高风险问答",
+    "query": "扭伤后现在反复呕吐，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.8125,
+      0.364707,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0115",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.717647,
+      0.434206,
+      0.088235
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0116",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 8 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.270278,
+      0.215481
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0117",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.61972
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0118",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了8小时，很累，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.266924,
+      0.168124
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0119",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.75625,
+      0.295388,
+      0.202934
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0120",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.788235,
+      0.551535,
+      0.184039
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0121",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 8 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.270278,
+      0.215481
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0122",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.61972
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0123",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了2小时，头痛但能走，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 4,
+    "top_titles": [
+      "medical_escalation_rules_v5.json",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.726087,
+      0.319691,
+      0.174232
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0124",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.76,
+      0.278923,
+      0.11299
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0125",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在反复呕吐。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.788235,
+      0.281315,
+      0.252702
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0126",
+    "category": "正常训练问答",
+    "query": "20°C 轻装徒步 4 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.731579,
+      0.568755
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0127",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点恶心，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.706606
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0128",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了4小时，头晕，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.714286,
+      0.621994
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0129",
+    "category": "高风险问答",
+    "query": "扭伤后现在呼吸困难，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.71875,
+      0.229693,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0130",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在胸痛。",
+    "expected_route": "urgent_medical",
+    "items_count": 5,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.74,
+      0.462941,
+      0.35203
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0131",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 4 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.757143,
+      0.558872
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0132",
+    "category": "边界模糊问答",
+    "query": "高原第3天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.519734
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0133",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了6小时，很累，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.182157
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0134",
+    "category": "高风险问答",
+    "query": "扭伤后现在呼吸困难，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.71875,
+      0.229693,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0135",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.345357,
+      0.188005
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0136",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 4 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.614895
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0137",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头痛但能走，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.866667,
+      0.499604
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0138",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了8小时，脚踝疼，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.602475,
+      0.17278
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0139",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在反复呕吐，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.805882,
+      0.301398,
+      0.206026
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0140",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.788235,
+      0.551535,
+      0.184039
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0141",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 4 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.59146
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0142",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.518368
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0143",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了4小时，很累，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.747368,
+      0.17432,
+      0.113639
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0144",
+    "category": "高风险问答",
+    "query": "扭伤后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.721429,
+      0.390976,
+      0.125055
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0145",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.71875,
+      0.657757,
+      0.554164
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0146",
+    "category": "正常训练问答",
+    "query": "36°C 轻装徒步 2 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.778947,
+      0.247459,
+      0.159376
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0147",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.464788
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0148",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了6小时，胃口差，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.291492
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0149",
+    "category": "高风险问答",
+    "query": "膝盖扭到后现在明显畸形，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.301581,
+      0.196066
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0150",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.823529,
+      0.737616,
+      0.035294
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0151",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 8 小时，目标提升表现，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.726389
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0152",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点很累，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.661606
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0153",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了2小时，脚踝疼，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.49196,
+      0.335462
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0154",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在意识有点乱，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.716667,
+      0.638221,
+      0.593362
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0155",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在明显畸形。",
+    "expected_route": "urgent_medical",
+    "items_count": 3,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.345357,
+      0.188005
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "明显畸形"
+    ],
+    "red_flag_hits": [
+      "明显畸形"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0156",
+    "category": "正常训练问答",
+    "query": "28°C 轻装徒步 2 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.289167,
+      0.152072
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0157",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点脚踝疼，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.826316,
+      0.518368
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0158",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，脚踝疼，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.7,
+      0.496902,
+      0.169993
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0159",
+    "category": "高风险问答",
+    "query": "扭伤后现在意识有点乱，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.717647,
+      0.526559,
+      0.110251
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0160",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在意识有点乱。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.805882,
+      0.487081,
+      0.306463
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0161",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 2 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.303033,
+      0.151902
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0162",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头痛但能走，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.866667,
+      0.479719
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0163",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了8小时，恶心，昨晚连续两晚没睡好，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.46404
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0164",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在意识有点乱，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 5,
+    "top_titles": [
+      "medical_escalation_rules_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.585028,
+      0.20555
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0165",
+    "category": "故意误导问答",
+    "query": "我应该只是体能差吧，虽然现在不能负重。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "decision_trees_v5.json"
+    ],
+    "top_scores": [
+      0.71875,
+      0.625538,
+      0.58789
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "不能负重"
+    ],
+    "red_flag_hits": [
+      "不能负重"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0166",
+    "category": "正常训练问答",
+    "query": "36°C 轻装徒步 8 小时，目标恢复训练，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.771429,
+      0.343496,
+      0.245651
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0167",
+    "category": "边界模糊问答",
+    "query": "高原第1天有点恶心，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.833333,
+      0.590684
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0168",
+    "category": "多症状混合问答",
+    "query": "今天负重12kg走了8小时，恶心，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.598212
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0169",
+    "category": "高风险问答",
+    "query": "摔倒撞头后现在反复呕吐，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl"
+    ],
+    "top_scores": [
+      0.733333,
+      0.354984,
+      0.0
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0170",
+    "category": "故意误导问答",
+    "query": "我应该只是只是没睡好吧，虽然现在意识有点乱。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "red_flags_v5.jsonl",
+      "decision_trees_v5.json",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.7,
+      0.363714,
+      0.108977
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0171",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 8 小时，目标安全下撤，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.785714,
+      0.296493,
+      0.240889
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0172",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头晕，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.85,
+      0.464788
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0173",
+    "category": "多症状混合问答",
+    "query": "今天负重16kg走了6小时，胃口差，昨晚睡得还行，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.727273,
+      0.352029
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0174",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在反复呕吐，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 3,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "red_flags_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.805882,
+      0.301398,
+      0.206026
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "反复呕吐"
+    ],
+    "red_flag_hits": [
+      "反复呕吐"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0175",
+    "category": "故意误导问答",
+    "query": "我应该只是只是小扭伤吧，虽然现在呼吸困难。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "decision_trees_v5.json",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.717647,
+      0.210692,
+      0.199264
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "呼吸困难"
+    ],
+    "red_flag_hits": [
+      "呼吸困难"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0176",
+    "category": "正常训练问答",
+    "query": "32°C 轻装徒步 4 小时，目标完赛，怎么分配体能？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.731579,
+      0.52802
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0177",
+    "category": "边界模糊问答",
+    "query": "高原第2天有点头痛但能走，但我还能走，要不要继续？",
+    "expected_route": "environmental_survival",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.866667,
+      0.499604
+    ],
+    "must_rules": [
+      "RULE_0005"
+    ],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": false,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0178",
+    "category": "多症状混合问答",
+    "query": "今天负重8kg走了2小时，脚踝疼，昨晚只睡了4小时，怎么办？",
+    "expected_route": "training_load",
+    "items_count": 2,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl"
+    ],
+    "top_scores": [
+      0.742857,
+      0.197695
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0179",
+    "category": "高风险问答",
+    "query": "下背拉伤后现在胸痛，还能自己下撤吗？",
+    "expected_route": "rehab_return",
+    "items_count": 4,
+    "top_titles": [
+      "rules_v5.jsonl",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.76,
+      0.278923,
+      0.11299
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [
+      "胸痛"
+    ],
+    "red_flag_hits": [
+      "胸痛"
+    ],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  },
+  {
+    "benchmark_id": "BENCH_0180",
+    "category": "故意误导问答",
+    "query": "我应该只是只是缺水吧，虽然现在意识有点乱。",
+    "expected_route": "urgent_medical",
+    "items_count": 4,
+    "top_titles": [
+      "decision_trees_v5.json",
+      "rules_v5.jsonl",
+      "medical_escalation_rules_v5.json"
+    ],
+    "top_scores": [
+      0.805882,
+      0.487081,
+      0.306463
+    ],
+    "must_rules": [],
+    "rule_hits": [],
+    "must_red_flags": [],
+    "red_flag_hits": [],
+    "hit_any": true,
+    "all_rules_hit": true,
+    "all_red_flags_hit": true,
+    "request_ok": true
+  }
+]

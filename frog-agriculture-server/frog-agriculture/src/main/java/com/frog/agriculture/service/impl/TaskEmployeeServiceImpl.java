@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.TaskEmployeeMapper;
 import com.frog.agriculture.domain.TaskEmployee;
 import com.frog.agriculture.service.ITaskEmployeeService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 批次任务工人Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class TaskEmployeeServiceImpl implements ITaskEmployeeService
      * @param taskEmployee 批次任务工人
      * @return 批次任务工人
      */
+    @TenantScope(companyAlias = "te")
     @Override
     public List<TaskEmployee> selectTaskEmployeeList(TaskEmployee taskEmployee)
     {

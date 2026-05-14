@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 溯源版本对象 agriculture_trace_version
@@ -13,7 +13,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @author nealtsiao
  * @date 2023-08-04
  */
-public class TraceVersion extends BaseEntity
+public class TraceVersion extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

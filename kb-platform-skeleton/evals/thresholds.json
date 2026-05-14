@@ -1,0 +1,9 @@
+{
+  "top1_doc_hit_min": 0.85,
+  "recall_at_3_min": 0.80,
+  "duplicate_doc_rate_at_5_max": 0.30,
+  "adjacent_chunk_rate_at_5_max": 0.40,
+  "invoke_ok_rate_min": 0.95,
+  "citations_gte2_rate_min": 0.70,
+  "latency_p95_max_ms": 5000
+}

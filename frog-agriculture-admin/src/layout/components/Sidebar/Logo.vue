@@ -7,7 +7,7 @@
       </router-link>
       <router-link v-else key="expand" class="sidebar-logo-link" to="/">
         <img v-if="logo" :src="logo" class="sidebar-logo" />
-        <span class="sidebar-title" :style="{ color: sideTheme === 'theme-dark' ? variables.logoTitleColor : variables.logoLightTitleColor }">{{ title }} </span>
+        <span class="sidebar-title" :style="{ color: sideTheme === 'theme-dark' ? variables.logoTitleColor : variables.logoLightTitleColor }">格汭灵境</span>
       </router-link>
     </transition>
   </div>
@@ -73,13 +73,14 @@ export default {
 
     & .sidebar-title {
       display: inline-block;
-      margin: 0;
+      margin: 0 0 0 8px;
       color: #fff;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 50px;
-      font-size: 20px;
-      font-family:"微软雅黑";
+      font-size: 16px;
+      font-family: "微软雅黑", sans-serif;
       vertical-align: middle;
+      letter-spacing: 2px;
     }
   }
 

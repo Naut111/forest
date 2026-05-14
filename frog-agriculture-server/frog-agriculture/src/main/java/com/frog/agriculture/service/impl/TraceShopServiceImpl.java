@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.TraceShopMapper;
 import com.frog.agriculture.domain.TraceShop;
 import com.frog.agriculture.service.ITraceShopService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 店铺Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class TraceShopServiceImpl implements ITraceShopService
      * @param traceShop 店铺
      * @return 店铺
      */
+    @TenantScope
     @Override
     public List<TraceShop> selectTraceShopList(TraceShop traceShop)
     {

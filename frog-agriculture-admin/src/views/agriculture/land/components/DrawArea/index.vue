@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import AMapLoader from "@amap/amap-jsapi-loader";
+import { initViewer, addPolygon, enablePolygonDraw, flyTo, clearAll, destroy, pathToString, Cesium } from '@/utils/cesiumMap'
 export default {
   name: "DrawArea",
   props:{
@@ -45,141 +45,118 @@ export default {
   data() {
     return {
       keyword: "",
-      searchOverlays:[], //搜索图层
+      searchOverlays:[],
       polygon:null,
+      drawTool:null,
+      currentPath:null,
     };
   },
   watch:{
     polygonStyle:{
       handler:function(n,o){
         if(this.polygon){
-          this.resetPolygonStyle();
-          this.removePolygon();
-          this.addPolygon();
+          this.redrawPolygon();
         }
       },
       deep:true
     }
   },
   async mounted() {
-    console.log(123,this)
     await this.initMap();
     this.initPolygonEditor();
   },
-
+  beforeDestroy() {
+    if (this.drawTool) { this.drawTool.stop(); }
+    if (this.viewer) { destroy(this.viewer); this.viewer = null; }
+  },
   methods: {
     /** 初始化map */
     initMap(){
-      const{ AMap } = this;
-      this.map = new AMap.Map("mapBox", {
-          //设置地图容器id
-          //pitch: 40,
-          viewMode: "3D", //是否为3D地图模式
-          mapStyle: "amap://styles/802500eb9c17892dd91047988cc1ece1",
-          zoom: 16, //初始化地图级别
-          center: [120.153106, 33.348826], //初始化地图中心点位置
-          layers: [
-          new AMap.TileLayer.Satellite(),
-          //new AMap.TileLayer.RoadNet()
-          ],
-          //showLabel: false,
-      });
-      /** 添加空间 控件 */
-      this.map.addControl(new AMap.Scale());
-      //this.map.addControl(new AMap.ToolBar());
-      this.map.addControl(new AMap.MapType());
-      /** 创建PlaceSearch实例 */
-      this.placeSearch = new AMap.PlaceSearch({city:'全国'});
+      this.viewer = initViewer("mapBox");
+      flyTo(this.viewer, 120.153106, 33.348826, 1500);
     },
-    /** init polygonEditor
-     * isData：determine whether to render with value
-    */
+    /** init polygonEditor */
     initPolygonEditor(isData=true){
-      /** 创建多边形吸附实例 */
       if(this.polygonPath && isData){
-        this.polygon = new AMap.Polygon({path:this.polygonPath.split('|').map(item=>item.split(','))});
-        this.resetPolygonStyle();
-        this.map.add(this.polygon);
-        this.polygonEditor = new AMap.PolygonEditor(this.map,this.polygon);
-      }else{
-        this.polygonEditor = new AMap.PolygonEditor(this.map);
+        let pathStr = this.polygonPath.replace(/\|/g, ';');
+        this.currentPath = pathStr.split(';').map(p => p.split(',').map(Number));
+        const {fillColor, fillOpacity, strokeColor, strokeOpacity} = this.polygonStyle;
+        this.polygon = addPolygon(this.viewer, pathStr, {fillColor, fillOpacity, strokeColor, strokeOpacity}, {name: ''});
       }
-      this.polygonEditor.on('add', ({target:polygon}) => {
-        this.polygon = polygon;
-        this.resetPolygonStyle();
-      });
-      this.polygonEditor.on('end',({target:polygon})=>{
-        this.resetPolygonStyle()
-      });
-      this.polygonEditor.on('adjust',({target:polygon})=>{
-        this.$emit('change-path',this.polygon._opts.path);
-      });
     },
     /** 位置查询处理 */
     fetchLocationData(queryString, cb) {
-      if (queryString) {
-        clearTimeout(this.timer);
-        // 延迟 1.2 s
-        this.timer = setTimeout(() => {
-          this.placeSearch.search(queryString, (status, result) => {
-            console.log(result)
-            if (status === 'complete') {
-              cb(result.poiList.pois.map(item => ({ ...item, value: item.address })))
-            }
-            else {
-              cb([])
-            }
-          });
-        }, 1200);
-      } else {
-        cb([]);
-      }
+      // Place search not available in Cesium; use coordinate input instead
+      cb([]);
     },
     /** handle select */
     handleSelect(item) {
-        const { map, searchOverlays } = this;
-        const { location, address } = item;
-        const { lng, lat } = location;
-        map.panTo([lng, lat]);
+      if (item && item.lng && item.lat) {
+        flyTo(this.viewer, Number(item.lng), Number(item.lat), 1500);
+      }
     },
-    /** handle create button click event */
+    /** handle create/edit button click - start drawing */
     handleCreateBthClick(){
-        this.polygonEditor.close();
-        this.polygonEditor.open();
+      console.log('===== 点击新建/编辑按钮 =====');
+      if (this.drawTool) { this.drawTool.stop(); }
+      this.drawTool = enablePolygonDraw(this.viewer, (positions) => {
+        this.currentPath = positions;
+        console.log('绘制中，点数:', positions.length);
+        console.log('当前位置数据:', positions);
+        // Redraw the polygon with current style
+        this.redrawPolygon();
+        const pathStr = pathToString(positions);
+        console.log('发送 change-path 事件（绘制中）:', pathStr);
+        this.$emit('change-path', pathStr);
+      });
     },
-    /** handle close button click event */
+    /** handle close button click event - finish editing */
     handleCloseBthClick(){
-      this.polygonEditor.close();
-      this.$emit('change-path',this.polygon._opts.path);
+      console.log('===== 点击结束按钮 =====');
+      console.log('currentPath:', this.currentPath);
+      console.log('drawTool:', this.drawTool);
+      
+      // 先从 drawTool 获取最新的 positions
+      let finalPath = this.currentPath;
+      if (!finalPath && this.drawTool && this.drawTool.getPositions) {
+        finalPath = this.drawTool.getPositions();
+        console.log('从 drawTool 获取的 positions:', finalPath);
+      }
+      
+      if (this.drawTool) { 
+        this.drawTool.stop(); 
+        this.drawTool = null; 
+      }
+      
+      if (finalPath && finalPath.length >= 3) {
+        const pathStr = pathToString(finalPath);
+        console.log('发送 change-path 事件:', pathStr);
+        this.$emit('change-path', pathStr);
+      } else {
+        console.log('路径为空或点数不足 3 个，不发送事件');
+        console.log('finalPath:', finalPath);
+        console.log('finalPath length:', finalPath ? finalPath.length : 0);
+      }
     },
     /** handle clear button click */
     handleClearBthClick(){
       this.clearPolygonEditor();
     },
     /** 清除多边形编辑工具 */
-    clearPolygonEditor(){//TODO：【项目】需优化
+    clearPolygonEditor(){
+      if (this.drawTool) { this.drawTool.clear(); this.drawTool = null; }
       this.polygon = null;
-      this.map.destroy();
-      this.initMap();
-      this.initPolygonEditor(false);
+      this.currentPath = null;
+      clearAll(this.viewer);
     },
-    /** 重设polygon样式 */
-    resetPolygonStyle(){
-      const {polygon,polygonStyle:{fillColor,fillOpacity,strokeColor,strokeOpacity,strokeWeight}} = this
-      polygon._opts.fillColor = fillColor;
-      polygon._opts.fillOpacity = fillOpacity;
-      polygon._opts.strokeColor = strokeColor;
-      polygon._opts.strokeOpacity = strokeOpacity;
-      polygon._opts.strokeWeight = strokeWeight;
+    /** 重绘多边形 */
+    redrawPolygon(){
+      clearAll(this.viewer);
+      if (this.currentPath && this.currentPath.length >= 3) {
+        const {fillColor, fillOpacity, strokeColor, strokeOpacity} = this.polygonStyle;
+        this.polygon = addPolygon(this.viewer, this.currentPath, {fillColor, fillOpacity, strokeColor, strokeOpacity}, {name: ''});
+      }
     },
-    /** 移除多边形 */
-    removePolygon(){
-      this.map.remove(this.polygon);
-    },
-    /** 添加多边形 */
-    addPolygon(){
-      this.map.add(this.polygon);
-    }
   }
 };
 </script>
@@ -190,10 +167,11 @@ export default {
     display: flex;
     flex-direction: column;
     position: relative;
-    // overflow: hidden;
+    overflow: hidden;
   }
   .map-box{
     flex:auto;
+    min-height: 400px;
   }
   .map-tool{
     display: flex;
@@ -204,6 +182,7 @@ export default {
     background-color: #fff;
     padding:10px;
     border-radius: 5px;
+    z-index: 1000;
   }
   ::v-deep .el-button+.el-button{
     margin:0;

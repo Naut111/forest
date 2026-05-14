@@ -21,10 +21,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
         <result property="germplasmImg"    column="germplasm_img"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectCropBatchVo">
-        select batch_head,batch_id, batch_name, germplasm_id, land_id, crop_area, start_time, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_crop_batch
+        select batch_head,batch_id, batch_name, germplasm_id, land_id, crop_area, start_time, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_crop_batch
     </sql>
 
     <select id="selectCropBatchList" parameterType="CropBatch" resultMap="CropBatchResult">
@@ -35,7 +36,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                 <if test="landId != null "> and b.land_id = #{landId}</if>
                 <if test="batchHead != null and batchHead != ''"> and b.batch_head = #{batchHead}</if>
                 and b.del_flag = 0
-            </where>
+            
+            ${params.tenantScope}
+        </where>
             order by create_time desc
     </select>
     
@@ -61,6 +64,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="batchName != null and batchName != ''">#{batchName},</if>
@@ -77,6 +81,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
          </trim>
     </insert>
 
@@ -97,6 +102,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where batch_id = #{batchId}
     </update>

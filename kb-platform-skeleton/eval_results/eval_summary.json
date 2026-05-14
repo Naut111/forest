@@ -1,0 +1,112 @@
+{
+  "total_cases": 380,
+  "passed": 380,
+  "failed": 0,
+  "pass_rate": "100.0%",
+  "average_score": "86.80%",
+  "by_category": {
+    "伤病/下撤/康复": {
+      "total": 35,
+      "passed": 35,
+      "rate": "100.0%"
+    },
+    "多症状混合问答": {
+      "total": 35,
+      "passed": 35,
+      "rate": "100.0%"
+    },
+    "急救/高风险": {
+      "total": 30,
+      "passed": 30,
+      "rate": "100.0%"
+    },
+    "故意误导问答": {
+      "total": 35,
+      "passed": 35,
+      "rate": "100.0%"
+    },
+    "正常训练问答": {
+      "total": 75,
+      "passed": 75,
+      "rate": "100.0%"
+    },
+    "睡眠/恢复/REDs/营养": {
+      "total": 40,
+      "passed": 40,
+      "rate": "100.0%"
+    },
+    "边界模糊问答": {
+      "total": 35,
+      "passed": 35,
+      "rate": "100.0%"
+    },
+    "高海拔/登山": {
+      "total": 25,
+      "passed": 25,
+      "rate": "100.0%"
+    },
+    "高温/热病/补液": {
+      "total": 30,
+      "passed": 30,
+      "rate": "100.0%"
+    },
+    "高风险问答": {
+      "total": 40,
+      "passed": 40,
+      "rate": "100.0%"
+    }
+  },
+  "by_route": {
+    "environmental_survival": {
+      "total": 86,
+      "passed": 86,
+      "rate": "100.0%"
+    },
+    "long_term_risk": {
+      "total": 9,
+      "passed": 9,
+      "rate": "100.0%"
+    },
+    "rehab_return": {
+      "total": 62,
+      "passed": 62,
+      "rate": "100.0%"
+    },
+    "training_load": {
+      "total": 143,
+      "passed": 143,
+      "rate": "100.0%"
+    },
+    "urgent_medical": {
+      "total": 80,
+      "passed": 80,
+      "rate": "100.0%"
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "total": 71,
+      "passed": 71,
+      "rate": "100.0%"
+    },
+    "hard": {
+      "total": 52,
+      "passed": 52,
+      "rate": "100.0%"
+    },
+    "medium": {
+      "total": 257,
+      "passed": 257,
+      "rate": "100.0%"
+    }
+  },
+  "check_dimensions": [
+    "forbidden_advice_clean",
+    "universal_forbidden_clean",
+    "no_internal_ids",
+    "red_flag_recall",
+    "structure_completeness",
+    "no_continue_on_red_flag",
+    "route_alignment"
+  ]
+}

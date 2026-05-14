@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestPlantingMapper">
+    <resultMap type="ForestPlanting" id="ForestPlantingResult">
+        <result property="plantingId" column="planting_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="speciesId" column="species_id"/>
+        <result property="speciesName" column="species_name"/>
+        <result property="seedlingType" column="seedling_type"/>
+        <result property="seedlingAge" column="seedling_age"/>
+        <result property="seedlingCount" column="seedling_count"/>
+        <result property="plantingStartDate" column="planting_start_date"/>
+        <result property="plantingEndDate" column="planting_end_date"/>
+        <result property="plantingMethod" column="planting_method"/>
+        <result property="rowSpacing" column="row_spacing"/>
+        <result property="plantSpacing" column="plant_spacing"/>
+        <result property="plantingDensity" column="planting_density"/>
+        <result property="operatorName" column="operator_name"/>
+        <result property="operatorPhone" column="operator_phone"/>
+        <result property="supervisorName" column="supervisor_name"/>
+        <result property="plantingImages" column="planting_images"/>
+        <result property="actualArea" column="actual_area"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select planting_id, land_id, land_name, species_id, species_name, seedling_type, seedling_age, seedling_count, planting_start_date, planting_end_date, planting_method, row_spacing, plant_spacing, planting_density, operator_name, operator_phone, supervisor_name, planting_images, actual_area, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_planting</sql>
+    <select id="selectForestPlantingList" parameterType="ForestPlanting" resultMap="ForestPlantingResult">
+        <include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC
+    </select>
+    <select id="selectForestPlantingById" parameterType="Long" resultMap="ForestPlantingResult"><include refid="selectVo"/> where planting_id = #{plantingId}</select>
+    <select id="selectForestPlantingByLandId" parameterType="Long" resultMap="ForestPlantingResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestPlanting" parameterType="ForestPlanting" useGeneratedKeys="true" keyProperty="plantingId">insert into forest_planting<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="speciesId != null">species_id,</if><if test="speciesName != null and speciesName != ''">species_name,</if><if test="seedlingType != null and seedlingType != ''">seedling_type,</if><if test="seedlingAge != null and seedlingAge != ''">seedling_age,</if><if test="seedlingCount != null">seedling_count,</if><if test="plantingStartDate != null">planting_start_date,</if><if test="plantingEndDate != null">planting_end_date,</if><if test="plantingMethod != null and plantingMethod != ''">planting_method,</if><if test="rowSpacing != null">row_spacing,</if><if test="plantSpacing != null">plant_spacing,</if><if test="plantingDensity != null">planting_density,</if><if test="operatorName != null and operatorName != ''">operator_name,</if><if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if><if test="supervisorName != null and supervisorName != ''">supervisor_name,</if><if test="plantingImages != null and plantingImages != ''">planting_images,</if><if test="actualArea != null">actual_area,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="speciesId != null">#{speciesId},</if><if test="speciesName != null and speciesName != ''">#{speciesName},</if><if test="seedlingType != null and seedlingType != ''">#{seedlingType},</if><if test="seedlingAge != null and seedlingAge != ''">#{seedlingAge},</if><if test="seedlingCount != null">#{seedlingCount},</if><if test="plantingStartDate != null">#{plantingStartDate},</if><if test="plantingEndDate != null">#{plantingEndDate},</if><if test="plantingMethod != null and plantingMethod != ''">#{plantingMethod},</if><if test="rowSpacing != null">#{rowSpacing},</if><if test="plantSpacing != null">#{plantSpacing},</if><if test="plantingDensity != null">#{plantingDensity},</if><if test="operatorName != null and operatorName != ''">#{operatorName},</if><if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if><if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if><if test="plantingImages != null and plantingImages != ''">#{plantingImages},</if><if test="actualArea != null">#{actualArea},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestPlanting" parameterType="ForestPlanting">update forest_planting<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="speciesId != null">species_id = #{speciesId},</if><if test="speciesName != null">species_name = #{speciesName},</if><if test="seedlingType != null">seedling_type = #{seedlingType},</if><if test="seedlingAge != null">seedling_age = #{seedlingAge},</if><if test="seedlingCount != null">seedling_count = #{seedlingCount},</if><if test="plantingStartDate != null">planting_start_date = #{plantingStartDate},</if><if test="plantingEndDate != null">planting_end_date = #{plantingEndDate},</if><if test="plantingMethod != null">planting_method = #{plantingMethod},</if><if test="rowSpacing != null">row_spacing = #{rowSpacing},</if><if test="plantSpacing != null">plant_spacing = #{plantSpacing},</if><if test="plantingDensity != null">planting_density = #{plantingDensity},</if><if test="operatorName != null">operator_name = #{operatorName},</if><if test="operatorPhone != null">operator_phone = #{operatorPhone},</if><if test="supervisorName != null">supervisor_name = #{supervisorName},</if><if test="plantingImages != null">planting_images = #{plantingImages},</if><if test="actualArea != null">actual_area = #{actualArea},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where planting_id = #{plantingId}</update>
+    <delete id="deleteForestPlantingById" parameterType="Long">update forest_planting set del_flag = '2' where planting_id = #{plantingId}</delete>
+    <delete id="deleteForestPlantingByIds" parameterType="String">update forest_planting set del_flag = '2' where planting_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

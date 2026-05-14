@@ -3,7 +3,7 @@
     <el-row>
       <el-col :span="14">
         <div class="left">
-          <div class="login-title">智慧农业平台</div>
+          <div class="login-title">格汭灵境智慧农业平台</div>
           <div class="login-subTitle">专注于农业，面向未来，自主创新</div>
           <div class="login-bgImage">
             <img src="@/assets/images/loginBg.svg" alt="" />

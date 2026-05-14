@@ -1,0 +1,43 @@
+services:
+  mysql:
+    image: mysql:8.0
+    platform: linux/amd64
+    container_name: frog-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: frog
+      MYSQL_DATABASE: frog_agriculture_os
+    command:
+      [
+        'mysqld',
+        '--character-set-server=utf8mb4',
+        '--collation-server=utf8mb4_unicode_ci',
+        '--default-time-zone=+8:00',
+        '--lower-case-table-names=1'
+      ]
+    volumes:
+      - frog-mysql-data:/var/lib/mysql
+
+  redis:
+    image: redis:7.0
+    container_name: frog-redis
+    ports:
+      - "6379:6379"
+    command: ['redis-server', '--requirepass', 'frog']
+
+  emqx:
+    image: emqx/emqx:5.0.26
+    container_name: frog-emqx
+    hostname: frog-emqx
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+      - "8091:8081"
+    environment:
+      EMQX_NAME: emqx
+      EMQX_HOST: frog-emqx
+      EMQX_ALLOW_ANONYMOUS: "true"
+
+volumes:
+  frog-mysql-data:

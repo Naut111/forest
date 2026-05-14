@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandAttachmentMapper">
+    
+    <resultMap type="LandAttachment" id="LandAttachmentResult">
+        <result property="attachmentId"    column="attachment_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="fileName"    column="file_name"    />
+        <result property="fileUrl"    column="file_url"    />
+        <result property="fileType"    column="file_type"    />
+        <result property="fileSize"    column="file_size"    />
+        <result property="uploadBy"    column="upload_by"    />
+        <result property="uploadTime"    column="upload_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectLandAttachmentVo">
+        select attachment_id, land_id, file_name, file_url, file_type, file_size, upload_by, upload_time, remark
+        from land_attachment
+    </sql>
+
+    <select id="selectLandAttachmentList" parameterType="LandAttachment" resultMap="LandAttachmentResult">
+        <include refid="selectLandAttachmentVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="landId != null"> AND land_id = #{landId}</if>
+            <if test="fileName != null and fileName != ''"> AND file_name like concat('%', #{fileName}, '%')</if>
+            <if test="fileType != null and fileType != ''"> AND file_type = #{fileType}</if>
+        </where>
+    </select>
+    
+    <select id="selectLandAttachmentsByLandId" parameterType="Long" resultMap="LandAttachmentResult">
+        <include refid="selectLandAttachmentVo"/>
+        WHERE land_id = #{landId} AND del_flag = '0'
+        ORDER BY upload_time DESC
+    </select>
+    
+    <select id="selectLandAttachmentById" parameterType="Long" resultMap="LandAttachmentResult">
+        <include refid="selectLandAttachmentVo"/>
+        where attachment_id = #{attachmentId}
+    </select>
+        
+    <insert id="insertLandAttachment" parameterType="LandAttachment" useGeneratedKeys="true" keyProperty="attachmentId">
+        insert into land_attachment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="fileName != null">file_name,</if>
+            <if test="fileUrl != null">file_url,</if>
+            <if test="fileType != null">file_type,</if>
+            <if test="fileSize != null">file_size,</if>
+            <if test="uploadBy != null">upload_by,</if>
+            <if test="uploadTime != null">upload_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="fileName != null">#{fileName},</if>
+            <if test="fileUrl != null">#{fileUrl},</if>
+            <if test="fileType != null">#{fileType},</if>
+            <if test="fileSize != null">#{fileSize},</if>
+            <if test="uploadBy != null">#{uploadBy},</if>
+            <if test="uploadTime != null">#{uploadTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandAttachment" parameterType="LandAttachment">
+        update land_attachment
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="fileName != null">file_name = #{fileName},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="fileType != null">file_type = #{fileType},</if>
+            <if test="fileSize != null">file_size = #{fileSize},</if>
+            <if test="uploadBy != null">upload_by = #{uploadBy},</if>
+            <if test="uploadTime != null">upload_time = #{uploadTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where attachment_id = #{attachmentId}
+    </update>
+
+    <delete id="deleteLandAttachmentById" parameterType="Long">
+        update land_attachment set del_flag = '2' where attachment_id = #{attachmentId}
+    </delete>
+
+    <delete id="deleteLandAttachmentByIds" parameterType="String">
+        update land_attachment set del_flag = '2' where attachment_id in 
+        <foreach item="attachmentId" collection="array" open="(" separator="," close=")">
+            #{attachmentId}
+        </foreach>
+    </delete>
+</mapper>

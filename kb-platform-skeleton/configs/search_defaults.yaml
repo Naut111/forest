@@ -1,0 +1,5 @@
+topk: 5
+min_score: 0.65
+include_quote: false
+quote_max_chars: 120
+

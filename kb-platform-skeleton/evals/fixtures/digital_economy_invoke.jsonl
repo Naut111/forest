@@ -1,0 +1,10 @@
+{"id":"de_inv_001","query":"什么是数据要素","category":"definition","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_002","query":"数据二十条的主要内容是什么","category":"policy","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_003","query":"可信数据空间的定义和核心能力","category":"definition","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_004","query":"数据资产管理运营平台技术白皮书讲了哪些内容","category":"whitepaper","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_005","query":"全国数据资源统计调查制度的调查对象是什么","category":"institution","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_006","query":"时空数据安全管理制度的核心要求","category":"institution","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_007","query":"数据产权制度建设的核心原则","category":"policy","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_008","query":"数据资产评估有哪几种方法","category":"definition","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_009","query":"总结数据二十条的核心要点","category":"summary","invoke_payload":{"prompt_version":"v1"}}
+{"id":"de_inv_010","query":"数据治理体系建设包含哪些关键环节","category":"definition","invoke_payload":{"prompt_version":"v1"}}

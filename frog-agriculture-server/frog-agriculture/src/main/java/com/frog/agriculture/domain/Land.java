@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 地块对象 agriculture_land
@@ -12,7 +12,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @author nealtsiao
  * @date 2023-05-13
  */
-public class Land extends BaseEntity
+public class Land extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

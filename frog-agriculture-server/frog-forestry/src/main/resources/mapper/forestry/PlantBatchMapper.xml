@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.forestry.mapper.PlantBatchMapper">
+
+    <resultMap type="PlantBatch" id="PlantBatchResult">
+        <result property="batchId"    column="batch_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="batchName"    column="batch_name"    />
+        <result property="treeSpeciesId"    column="tree_species_id"    />
+        <result property="plantArea"    column="plant_area"    />
+        <result property="plantDensity"    column="plant_density"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="expectedHarvest"    column="expected_harvest"    />
+        <result property="batchHead"    column="batch_head"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="companyId"    column="company_id"    />
+    </resultMap>
+
+    <sql id="selectPlantBatchVo">
+        select batch_id, land_id, batch_name, tree_species_id, plant_area, plant_density, start_time, expected_harvest, batch_head, remark, status, create_by, create_time, update_by, update_time, company_id from forestry_plant_batch
+    </sql>
+
+    <select id="selectPlantBatchList" parameterType="PlantBatch" resultMap="PlantBatchResult">
+        <include refid="selectPlantBatchVo"/>
+        <where>
+            <if test="landId != null "> and land_id = #{landId}</if>
+            <if test="batchName != null  and batchName != ''"> and batch_name like concat('%', #{batchName}, '%')</if>
+            <if test="treeSpeciesId != null "> and tree_species_id = #{treeSpeciesId}</if>
+            <if test="plantArea != null "> and plant_area = #{plantArea}</if>
+            <if test="plantDensity != null "> and plant_density = #{plantDensity}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="expectedHarvest != null "> and expected_harvest = #{expectedHarvest}</if>
+            <if test="batchHead != null "> and batch_head = #{batchHead}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+
+            ${params.tenantScope}
+        </where>
+    </select>
+
+    <select id="selectPlantBatchByBatchId" parameterType="Long" resultMap="PlantBatchResult">
+        <include refid="selectPlantBatchVo"/>
+        where batch_id = #{batchId}
+    </select>
+
+    <insert id="insertPlantBatch" parameterType="PlantBatch" useGeneratedKeys="true" keyProperty="batchId">
+        insert into forestry_plant_batch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="batchName != null and batchName != ''">batch_name,</if>
+            <if test="treeSpeciesId != null">tree_species_id,</if>
+            <if test="plantArea != null">plant_area,</if>
+            <if test="plantDensity != null">plant_density,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="expectedHarvest != null">expected_harvest,</if>
+            <if test="batchHead != null">batch_head,</if>
+            <if test="remark != null">remark,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="batchName != null and batchName != ''">#{batchName},</if>
+            <if test="treeSpeciesId != null">#{treeSpeciesId},</if>
+            <if test="plantArea != null">#{plantArea},</if>
+            <if test="plantDensity != null">#{plantDensity},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="expectedHarvest != null">#{expectedHarvest},</if>
+            <if test="batchHead != null">#{batchHead},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePlantBatch" parameterType="PlantBatch">
+        update forestry_plant_batch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="batchName != null and batchName != ''">batch_name = #{batchName},</if>
+            <if test="treeSpeciesId != null">tree_species_id = #{treeSpeciesId},</if>
+            <if test="plantArea != null">plant_area = #{plantArea},</if>
+            <if test="plantDensity != null">plant_density = #{plantDensity},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="expectedHarvest != null">expected_harvest = #{expectedHarvest},</if>
+            <if test="batchHead != null">batch_head = #{batchHead},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+        </trim>
+        where batch_id = #{batchId}
+    </update>
+
+    <delete id="deletePlantBatchByBatchId" parameterType="Long">
+        delete from forestry_plant_batch where batch_id = #{batchId}
+    </delete>
+
+    <delete id="deletePlantBatchByBatchIds" parameterType="String">
+        delete from forestry_plant_batch where batch_id in
+        <foreach item="batchId" collection="array" open="(" separator="," close=")">
+            #{batchId}
+        </foreach>
+    </delete>
+</mapper>

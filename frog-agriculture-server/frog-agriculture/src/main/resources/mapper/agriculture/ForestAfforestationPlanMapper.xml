@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestAfforestationPlanMapper">
+    <resultMap type="ForestAfforestationPlan" id="ForestAfforestationPlanResult">
+        <result property="planId" column="plan_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="speciesId" column="species_id"/>
+        <result property="speciesName" column="species_name"/>
+        <result property="afforestationMode" column="afforestation_mode"/>
+        <result property="mixedSpecies" column="mixed_species"/>
+        <result property="mixedRatio" column="mixed_ratio"/>
+        <result property="plantingDensity" column="planting_density"/>
+        <result property="rowSpacing" column="row_spacing"/>
+        <result property="plantSpacing" column="plant_spacing"/>
+        <result property="planYear" column="plan_year"/>
+        <result property="planSeason" column="plan_season"/>
+        <result property="planImages" column="plan_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select plan_id, land_id, land_name, species_id, species_name, afforestation_mode, mixed_species, mixed_ratio, planting_density, row_spacing, plant_spacing, plan_year, plan_season, plan_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_afforestation_plan</sql>
+    <select id="selectForestAfforestationPlanList" parameterType="ForestAfforestationPlan" resultMap="ForestAfforestationPlanResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestAfforestationPlanById" parameterType="Long" resultMap="ForestAfforestationPlanResult"><include refid="selectVo"/> where plan_id = #{planId}</select>
+    <select id="selectForestAfforestationPlanByLandId" parameterType="Long" resultMap="ForestAfforestationPlanResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestAfforestationPlan" parameterType="ForestAfforestationPlan" useGeneratedKeys="true" keyProperty="planId">insert into forest_afforestation_plan<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="speciesId != null">species_id,</if><if test="speciesName != null and speciesName != ''">species_name,</if><if test="afforestationMode != null and afforestationMode != ''">afforestation_mode,</if><if test="mixedSpecies != null and mixedSpecies != ''">mixed_species,</if><if test="mixedRatio != null and mixedRatio != ''">mixed_ratio,</if><if test="plantingDensity != null">planting_density,</if><if test="rowSpacing != null">row_spacing,</if><if test="plantSpacing != null">plant_spacing,</if><if test="planYear != null">plan_year,</if><if test="planSeason != null and planSeason != ''">plan_season,</if><if test="planImages != null and planImages != ''">plan_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="speciesId != null">#{speciesId},</if><if test="speciesName != null and speciesName != ''">#{speciesName},</if><if test="afforestationMode != null and afforestationMode != ''">#{afforestationMode},</if><if test="mixedSpecies != null and mixedSpecies != ''">#{mixedSpecies},</if><if test="mixedRatio != null and mixedRatio != ''">#{mixedRatio},</if><if test="plantingDensity != null">#{plantingDensity},</if><if test="rowSpacing != null">#{rowSpacing},</if><if test="plantSpacing != null">#{plantSpacing},</if><if test="planYear != null">#{planYear},</if><if test="planSeason != null and planSeason != ''">#{planSeason},</if><if test="planImages != null and planImages != ''">#{planImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestAfforestationPlan" parameterType="ForestAfforestationPlan">update forest_afforestation_plan<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="speciesId != null">species_id = #{speciesId},</if><if test="speciesName != null">species_name = #{speciesName},</if><if test="afforestationMode != null">afforestation_mode = #{afforestationMode},</if><if test="mixedSpecies != null">mixed_species = #{mixedSpecies},</if><if test="mixedRatio != null">mixed_ratio = #{mixedRatio},</if><if test="plantingDensity != null">planting_density = #{plantingDensity},</if><if test="rowSpacing != null">row_spacing = #{rowSpacing},</if><if test="plantSpacing != null">plant_spacing = #{plantSpacing},</if><if test="planYear != null">plan_year = #{planYear},</if><if test="planSeason != null">plan_season = #{planSeason},</if><if test="planImages != null">plan_images = #{planImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where plan_id = #{planId}</update>
+    <delete id="deleteForestAfforestationPlanById" parameterType="Long">update forest_afforestation_plan set del_flag = '2' where plan_id = #{planId}</delete>
+    <delete id="deleteForestAfforestationPlanByIds" parameterType="String">update forest_afforestation_plan set del_flag = '2' where plan_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestPruningMapper">
+    <resultMap type="ForestPruning" id="ForestPruningResult">
+        <result property="pruningId" column="pruning_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="pruningType" column="pruning_type"/>
+        <result property="pruningMethod" column="pruning_method"/>
+        <result property="startDate" column="start_date"/>
+        <result property="endDate" column="end_date"/>
+        <result property="pruningArea" column="pruning_area"/>
+        <result property="operatorName" column="operator_name"/>
+        <result property="operatorPhone" column="operator_phone"/>
+        <result property="supervisorName" column="supervisor_name"/>
+        <result property="pruningImages" column="pruning_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select pruning_id, land_id, land_name, pruning_type, pruning_method, start_date, end_date, pruning_area, operator_name, operator_phone, supervisor_name, pruning_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_pruning</sql>
+    <select id="selectForestPruningList" parameterType="ForestPruning" resultMap="ForestPruningResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestPruningById" parameterType="Long" resultMap="ForestPruningResult"><include refid="selectVo"/> where pruning_id = #{pruningId}</select>
+    <select id="selectForestPruningByLandId" parameterType="Long" resultMap="ForestPruningResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestPruning" parameterType="ForestPruning" useGeneratedKeys="true" keyProperty="pruningId">insert into forest_pruning<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="pruningType != null and pruningType != ''">pruning_type,</if><if test="pruningMethod != null and pruningMethod != ''">pruning_method,</if><if test="startDate != null">start_date,</if><if test="endDate != null">end_date,</if><if test="pruningArea != null">pruning_area,</if><if test="operatorName != null and operatorName != ''">operator_name,</if><if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if><if test="supervisorName != null and supervisorName != ''">supervisor_name,</if><if test="pruningImages != null and pruningImages != ''">pruning_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="pruningType != null and pruningType != ''">#{pruningType},</if><if test="pruningMethod != null and pruningMethod != ''">#{pruningMethod},</if><if test="startDate != null">#{startDate},</if><if test="endDate != null">#{endDate},</if><if test="pruningArea != null">#{pruningArea},</if><if test="operatorName != null and operatorName != ''">#{operatorName},</if><if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if><if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if><if test="pruningImages != null and pruningImages != ''">#{pruningImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestPruning" parameterType="ForestPruning">update forest_pruning<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="pruningType != null">pruning_type = #{pruningType},</if><if test="pruningMethod != null">pruning_method = #{pruningMethod},</if><if test="startDate != null">start_date = #{startDate},</if><if test="endDate != null">end_date = #{endDate},</if><if test="pruningArea != null">pruning_area = #{pruningArea},</if><if test="operatorName != null">operator_name = #{operatorName},</if><if test="operatorPhone != null">operator_phone = #{operatorPhone},</if><if test="supervisorName != null">supervisor_name = #{supervisorName},</if><if test="pruningImages != null">pruning_images = #{pruningImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where pruning_id = #{pruningId}</update>
+    <delete id="deleteForestPruningById" parameterType="Long">update forest_pruning set del_flag = '2' where pruning_id = #{pruningId}</delete>
+    <delete id="deleteForestPruningByIds" parameterType="String">update forest_pruning set del_flag = '2' where pruning_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

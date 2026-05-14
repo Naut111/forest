@@ -1,0 +1,356 @@
+# ============================================================================
+# Chunk Schema V2 — 户外教练决策系统知识块规范
+# ============================================================================
+#
+# 设计原则：
+#   1. 按决策职责切块，而非按文档自然段
+#   2. 同一主题拆为 signal → disambiguation → action → scenario → explanation
+#   3. 每个 chunk 必须携带路由、优先级、约束信息，减少模型"自由发挥"
+#
+# 6 种 chunk 类型：
+#   A. red_flag_signal        — 快速命中高风险信号
+#   B. red_flag_disambiguation — 同一信号的场景分流
+#   C. action_rule            — 立即行动 + 禁止建议
+#   D. scenario_pacing        — 体能分配 / 教练建议
+#   E. rehab_progression      — 伤后恢复与回归
+#   F. source_explanation     — 背景解释（补充层）
+# ============================================================================
+
+version: 2
+
+# ---- 所有 chunk 的公共必填字段 ----
+common_fields:
+  - chunk_id          # 全局唯一，格式: {type}_{module}_{seq}
+  - chunk_type        # red_flag_signal | red_flag_disambiguation | action_rule | scenario_pacing | rehab_progression | source_explanation
+  - title             # 人类可读标题
+  - module            # 所属模块 (heat / altitude / ankle / nutrition / sleep / emergency …)
+  - trigger_terms     # 触发词列表（用于 BM25 + 向量双路召回）
+  - exclude_terms     # 排除词（防止误召回）
+  - negative_constraints  # 禁止输出的内容
+  - answer_priority_score # 0-100, 越高越优先
+  - applicable_population # 适用人群 (新手 / 有经验 / 所有)
+  - requires_medical_escalation # bool
+  - scenario          # 适用场景标签
+  - risk_tags         # 风险标签
+  - red_flags         # 关联的红旗信号 ID
+  - source_doc_ids    # 证据来源
+  - text              # 核心文本内容
+
+# ============================================================================
+# A. red_flag_signal — 快速命中高风险信号
+# ============================================================================
+chunk_types:
+
+  red_flag_signal:
+    description: |
+      短小精悍的信号块，用于快速召回。
+      当用户描述中出现高风险症状时，系统应首先命中此类 chunk。
+    required_fields:
+      - canonical_term     # 规范术语
+      - synonyms           # 同义词/口语表达
+      - severity           # critical | high | moderate
+      - stop_activity      # bool: 是否必须停止活动
+      - preferred_routes   # 建议路由
+      - related_modules    # 关联模块列表
+    example:
+      chunk_type: red_flag_signal
+      chunk_id: rf_repeated_vomiting_signal_001
+      title: 反复呕吐红旗信号
+      module: multi_system
+      canonical_term: 反复呕吐
+      synonyms:
+        - 一直吐
+        - 连续呕吐
+        - 吐了好多次
+        - 吐个不停
+      severity: critical
+      stop_activity: true
+      requires_medical_escalation: true
+      preferred_routes:
+        - urgent_medical
+        - environmental_survival
+        - rehab_return
+      related_modules:
+        - 脑震荡
+        - 高海拔
+        - 低钠血症
+      trigger_terms:
+        - 反复呕吐
+        - 一直吐
+        - 连续呕吐
+      exclude_terms:
+        - 孕吐
+        - 晕车
+        - 普通胃口差
+      negative_constraints:
+        - 不得默认解释为普通肠胃不适
+        - 不得建议继续高强度活动
+      answer_priority_score: 100
+      source_doc_ids:
+        - SRC003
+        - SRC006
+        - SRC010
+      text: >
+        反复呕吐属于高风险红旗信号。若发生在头部冲击、高海拔暴露或
+        长时间活动后大量饮水场景，应优先排除脑震荡、高原严重进展或低钠血症。
+
+  # ============================================================================
+  # B. red_flag_disambiguation — 同一信号的场景分流
+  # ============================================================================
+  red_flag_disambiguation:
+    description: |
+      中等长度的分流块。同一个信号在不同场景下含义不同，
+      此 chunk 告诉模型如何根据上下文做分流判断。
+    required_fields:
+      - canonical_term
+      - scenario_routes    # 场景分流规则列表
+    scenario_route_fields:
+      - if_context         # 触发上下文关键词
+      - route              # 目标路由
+      - module             # 目标模块
+      - first_action       # 第一步行动
+    example:
+      chunk_type: red_flag_disambiguation
+      chunk_id: rf_repeated_vomiting_disambiguation_001
+      title: 反复呕吐的场景分流
+      module: multi_system
+      canonical_term: 反复呕吐
+      scenario_routes:
+        - if_context:
+            - 撞头
+            - 摔倒撞击头部
+            - 头痛加重
+          route: urgent_medical
+          module: 脑震荡
+          first_action: 停止活动并升级医疗评估
+        - if_context:
+            - 高原
+            - 海拔
+            - 继续上升
+            - 共济失调
+          route: environmental_survival
+          module: 高海拔
+          first_action: 停止上升并考虑下降/求援
+        - if_context:
+            - 喝了很多水
+            - 长距离活动
+            - 头痛
+            - 腹胀
+          route: urgent_medical
+          module: 低钠血症
+          first_action: 按紧急情况升级并避免继续大量补水
+      trigger_terms:
+        - 反复呕吐
+        - 呕吐分流
+      answer_priority_score: 95
+      source_doc_ids:
+        - SRC003
+        - SRC006
+        - SRC010
+      text: >
+        反复呕吐本身不是最终诊断，需要结合头部冲击、高海拔和补液史做场景分流。
+
+  # ============================================================================
+  # C. action_rule — 立即行动 + 禁止建议
+  # ============================================================================
+  action_rule:
+    description: |
+      模型组织回答时最关键的块。
+      包含立即行动步骤、禁止建议、升级条件，确保模型输出可执行且安全。
+    required_fields:
+      - condition          # 触发条件描述
+      - immediate_action   # 立即行动步骤列表
+      - do_not_do          # 禁止事项列表
+      - escalation_threshold  # 升级条件列表
+    example:
+      chunk_type: action_rule
+      chunk_id: rule_heatstroke_immediate_action_001
+      title: 热射病线索的立即行动规则
+      module: heat
+      condition: 高温活动后出现意识混乱、步态异常、倒地或持续呕吐
+      immediate_action:
+        - 立即停止活动
+        - 快速全身降温
+        - 脱离热源
+        - 尽快升级急救/转运
+      do_not_do:
+        - 不得先讨论配速优化
+        - 不得仅建议喝水观察
+        - 不得让补液延误降温
+      escalation_threshold:
+        - 意识异常
+        - 倒地
+        - 持续呕吐
+        - 无法持续自主行动
+      trigger_terms:
+        - 热射病
+        - 中暑昏
+        - 高温后神志不清
+        - 高温倒地
+      exclude_terms:
+        - 普通疲劳
+        - 轻微晒热
+      negative_constraints:
+        - 命中本规则时，普通训练建议降级为禁用
+      answer_priority_score: 100
+      requires_medical_escalation: true
+      source_doc_ids:
+        - SRC004
+      text: 若疑似热射病，快速全身降温优先于再水化。
+
+  # ============================================================================
+  # D. scenario_pacing — 体能分配 / 教练建议
+  # ============================================================================
+  scenario_pacing:
+    description: |
+      面向具体场景的体能分配和教练建议。
+      这是系统从"医学 RAG"升级为"户外教练"的核心 chunk 类型。
+    required_fields:
+      - inputs             # 场景输入参数
+      - recommendation     # 建议列表
+      - watch_items        # 需要监测的指标
+      - stop_conditions    # 必须停止的条件
+    example:
+      chunk_type: scenario_pacing
+      chunk_id: pace_hot_32c_pack12kg_gain900m_novice_001
+      title: 32°C + 12kg负重 + 900m爬升 + 新手 的体能分配
+      module: pacing
+      scenario:
+        - 高温徒步
+        - 负重行进
+        - 爬升
+      applicable_population:
+        - 新手
+      inputs:
+        temperature_c: 32
+        pack_weight_kg: 12
+        elevation_gain_m: 900
+        training_level: 新手
+      recommendation:
+        - 采用保守起始配速
+        - 优先均匀节奏而非冲坡
+        - 增加阴凉休息频次
+        - 提前规划补液和电解质
+        - 必要时缩短路线或降低目标
+      watch_items:
+        - 步态
+        - 头晕
+        - 恶心
+        - 饮水量
+        - 恢复感
+      stop_conditions:
+        - 意识异常
+        - 持续呕吐
+        - 无法维持步态
+        - 胸痛
+        - 呼吸困难
+      trigger_terms:
+        - 32度
+        - 12kg
+        - 900m爬升
+        - 高温徒步配速
+      answer_priority_score: 78
+      source_doc_ids:
+        - SRC004
+        - SRC028
+        - SRC030
+      text: 高温、负重和爬升叠加时，应优先保守节奏和恢复管理。
+
+  # ============================================================================
+  # E. rehab_progression — 伤后恢复与回归
+  # ============================================================================
+  rehab_progression:
+    description: |
+      伤后恢复的阶段性规则。告诉模型何时可进阶、何时应回退、何时必须转医疗。
+    required_fields:
+      - injury             # 伤病类型
+      - stage              # 恢复阶段
+      - status             # 当前状态
+      - progression_rule   # 进阶规则
+      - rollback_conditions  # 回退条件
+      - red_flag_override  # 红旗覆盖条件
+    example:
+      chunk_type: rehab_progression
+      chunk_id: rehab_ankle_day7_partial_weight_001
+      title: 踝扭伤第7天：部分负重恢复规则
+      module: ankle_rehab
+      injury: 踝扭伤
+      stage: 第7天
+      status: 可部分负重
+      progression_rule:
+        - 逐步恢复活动度
+        - 继续保护和压迫
+        - 开始基础稳定性训练
+        - 以次日反应决定是否进阶
+      rollback_conditions:
+        - 肿胀加重
+        - 疼痛明显回潮
+        - 负重能力下降
+      red_flag_override:
+        - 无法负重
+        - 明显畸形
+        - 骨性压痛强烈
+      trigger_terms:
+        - 扭伤一周
+        - 脚踝第7天
+        - 部分负重恢复
+      answer_priority_score: 74
+      source_doc_ids:
+        - SRC015
+      text: 踝扭伤回归必须随症状和功能进阶，出现回潮则回退一级。
+
+  # ============================================================================
+  # F. source_explanation — 背景解释（补充层）
+  # ============================================================================
+  source_explanation:
+    description: |
+      纯解释性内容，不直接主导决策。用于回答"为什么"和补充背景知识。
+      优先级最低，只在安全层和行动层之后作为补充。
+    required_fields:
+      - summary            # 简要摘要
+      - use_case           # 使用场景说明
+    example:
+      chunk_type: source_explanation
+      chunk_id: source_reds_explanation_001
+      title: REDs 的解释性知识
+      module: energy_availability
+      summary: >
+        长期恢复差、体重下降、月经异常和反复伤病可能提示低能量可用性相关问题。
+      use_case: 用于长期疲劳和恢复差的背景解释，不替代急救判断。
+      trigger_terms:
+        - 越练越累
+        - 恢复慢
+        - 掉体重
+        - 月经异常
+      answer_priority_score: 40
+      source_doc_ids:
+        - SRC012
+      text: REDs 更适合筛查和转介，不适合作为急症处理依据。
+
+# ============================================================================
+# 切块原则
+# ============================================================================
+#
+# 1. 不要"一个文件一个块"，一条知识应拆为：
+#    - 1 个 signal chunk      → 快速召回
+#    - 1 个 disambiguation    → 场景分流
+#    - 1 个 action chunk      → 立即行动
+#    - 0~N 个 scenario/rehab  → 教练建议
+#    - 1 个 explanation       → 背景补充
+#
+# 2. signal + disambiguation 块要短（<200 token），保证召回命中率
+#    action 块中等（200-500 token），覆盖完整行动链
+#    scenario/rehab 块根据复杂度灵活
+#    explanation 块可较长但优先级最低
+#
+# 3. trigger_terms 是命中率的关键：
+#    - 必须覆盖口语化表达（"一直吐" vs "反复呕吐"）
+#    - 必须覆盖中英文混合（"中暑" + "heatstroke"）
+#    - exclude_terms 防止误召回
+#
+# 4. answer_priority_score 决定模型回答时的内容排序：
+#    - 100: 急救/红旗 → 必须最先输出
+#    - 80-99: 行动规则 → 核心建议
+#    - 60-79: 教练/场景 → 具体方案
+#    - 40-59: 解释/背景 → 补充说明
+#    - <40: 通用知识 → 仅在无更高优先级命中时使用

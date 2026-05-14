@@ -19,10 +19,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectCostEmployeeVo">
-        select cost_id, task_id, employee_id, working_hours, working_start, working_finish, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_cost_employee
+        select cost_id, task_id, employee_id, working_hours, working_start, working_finish, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_cost_employee
     </sql>
 
     <select id="selectCostEmployeeList" parameterType="CostEmployee" resultMap="CostEmployeeResult">
@@ -36,6 +37,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="status != null  and status != ''"> and status = #{status}</if>
             <if test="orderNum != null "> and order_num = #{orderNum}</if>
 and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
     
@@ -60,6 +63,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="taskId != null">#{taskId},</if>
@@ -75,6 +79,7 @@ and del_flag = 0
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
          </trim>
     </insert>
 
@@ -94,6 +99,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where cost_id = #{costId}
     </update>

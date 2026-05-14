@@ -9,8 +9,8 @@
     <version>3.8.0</version>
 
     <name>frog</name>
-    <url>http://frog.zosoft.top</url>
-    <description>青蛙农业</description>
+    <url>https://geruiling.com</url>
+    <description>格汭灵境智慧农业</description>
 
     <properties>
         <frog.version>3.8.0</frog.version>
@@ -220,6 +220,41 @@
                 <version>${frog.version}</version>
             </dependency>
 
+            <!-- AI智能模块-->
+            <dependency>
+                <groupId>com.frog</groupId>
+                <artifactId>frog-ai</artifactId>
+                <version>${frog.version}</version>
+            </dependency>
+
+            <!-- 凭证/证据链模块-->
+            <dependency>
+                <groupId>com.frog</groupId>
+                <artifactId>frog-credential</artifactId>
+                <version>${frog.version}</version>
+            </dependency>
+
+            <!-- 财务模块-->
+            <dependency>
+                <groupId>com.frog</groupId>
+                <artifactId>frog-finance</artifactId>
+                <version>${frog.version}</version>
+            </dependency>
+
+            <!-- 林业模块-->
+            <dependency>
+                <groupId>com.frog</groupId>
+                <artifactId>frog-forestry</artifactId>
+                <version>${frog.version}</version>
+            </dependency>
+
+            <!-- 畜牧养殖模块-->
+            <dependency>
+                <groupId>com.frog</groupId>
+                <artifactId>frog-livestock</artifactId>
+                <version>${frog.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -233,6 +268,11 @@
         <module>frog-iot</module>
         <module>frog-sip-server</module>
         <module>frog-agriculture</module>
+        <module>frog-ai</module>
+        <module>frog-credential</module>
+        <module>frog-finance</module>
+        <module>frog-forestry</module>
+        <module>frog-livestock</module>
     </modules>
     <packaging>pom</packaging>
 

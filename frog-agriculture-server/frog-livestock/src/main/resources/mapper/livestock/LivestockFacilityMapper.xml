@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.livestock.mapper.LivestockFacilityMapper">
+
+    <resultMap type="com.frog.livestock.domain.LivestockFacility" id="LivestockFacilityResult">
+        <result property="facilityId"    column="facility_id"    />
+        <result property="facilityName"    column="facility_name"    />
+        <result property="facilityType"    column="facility_type"    />
+        <result property="facilityArea"    column="facility_area"    />
+        <result property="capacity"    column="capacity"    />
+        <result property="currentCount"    column="current_count"    />
+        <result property="facilityPath"    column="facility_path"    />
+        <result property="strokeColor"    column="stroke_color"    />
+        <result property="fillColor"    column="fill_color"    />
+        <result property="fillOpacity"    column="fill_opacity"    />
+        <result property="address"    column="address"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="companyId"    column="company_id"    />
+    </resultMap>
+
+    <sql id="selectLivestockFacilityVo">
+        select facility_id, facility_name, facility_type, facility_area, capacity, current_count, facility_path, stroke_color, fill_color, fill_opacity, address, remark, status, create_by, create_time, update_by, update_time, del_flag, company_id from livestock_facility
+    </sql>
+
+    <select id="selectLivestockFacilityList" parameterType="com.frog.livestock.domain.LivestockFacility" resultMap="LivestockFacilityResult">
+        <include refid="selectLivestockFacilityVo"/>
+        <where>
+            <if test="facilityName != null  and facilityName != ''"> and facility_name like concat('%', #{facilityName}, '%')</if>
+            <if test="facilityType != null  and facilityType != ''"> and facility_type = #{facilityType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            and del_flag = 0
+            ${params.tenantScope}
+        </where>
+    </select>
+
+    <select id="selectLivestockFacilityByFacilityId" parameterType="Long" resultMap="LivestockFacilityResult">
+        <include refid="selectLivestockFacilityVo"/>
+        where facility_id = #{facilityId} and del_flag = 0
+    </select>
+
+    <insert id="insertLivestockFacility" parameterType="com.frog.livestock.domain.LivestockFacility" useGeneratedKeys="true" keyProperty="facilityId">
+        insert into livestock_facility
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="facilityName != null and facilityName != ''">facility_name,</if>
+            <if test="facilityType != null and facilityType != ''">facility_type,</if>
+            <if test="facilityArea != null">facility_area,</if>
+            <if test="capacity != null">capacity,</if>
+            <if test="currentCount != null">current_count,</if>
+            <if test="facilityPath != null and facilityPath != ''">facility_path,</if>
+            <if test="strokeColor != null and strokeColor != ''">stroke_color,</if>
+            <if test="fillColor != null and fillColor != ''">fill_color,</if>
+            <if test="fillOpacity != null">fill_opacity,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="facilityName != null and facilityName != ''">#{facilityName},</if>
+            <if test="facilityType != null and facilityType != ''">#{facilityType},</if>
+            <if test="facilityArea != null">#{facilityArea},</if>
+            <if test="capacity != null">#{capacity},</if>
+            <if test="currentCount != null">#{currentCount},</if>
+            <if test="facilityPath != null and facilityPath != ''">#{facilityPath},</if>
+            <if test="strokeColor != null and strokeColor != ''">#{strokeColor},</if>
+            <if test="fillColor != null and fillColor != ''">#{fillColor},</if>
+            <if test="fillOpacity != null">#{fillOpacity},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLivestockFacility" parameterType="com.frog.livestock.domain.LivestockFacility">
+        update livestock_facility
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="facilityName != null and facilityName != ''">facility_name = #{facilityName},</if>
+            <if test="facilityType != null and facilityType != ''">facility_type = #{facilityType},</if>
+            <if test="facilityArea != null">facility_area = #{facilityArea},</if>
+            <if test="capacity != null">capacity = #{capacity},</if>
+            <if test="currentCount != null">current_count = #{currentCount},</if>
+            <if test="facilityPath != null and facilityPath != ''">facility_path = #{facilityPath},</if>
+            <if test="strokeColor != null and strokeColor != ''">stroke_color = #{strokeColor},</if>
+            <if test="fillColor != null and fillColor != ''">fill_color = #{fillColor},</if>
+            <if test="fillOpacity != null">fill_opacity = #{fillOpacity},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+        </trim>
+        where facility_id = #{facilityId}
+    </update>
+
+    <update id="deleteLivestockFacilityByFacilityId" parameterType="Long">
+        update livestock_facility set del_flag = 2 where facility_id = #{facilityId}
+    </update>
+
+    <update id="deleteLivestockFacilityByFacilityIds" parameterType="String">
+        update livestock_facility set del_flag = 2 where facility_id in
+        <foreach item="facilityId" collection="array" open="(" separator="," close=")">
+            #{facilityId}
+        </foreach>
+    </update>
+</mapper>

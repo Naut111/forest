@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestWeedingBrushMapper">
+    <resultMap type="ForestWeedingBrush" id="ForestWeedingBrushResult">
+        <result property="weedingId" column="weeding_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="weedingMethod" column="weeding_method"/>
+        <result property="startDate" column="start_date"/>
+        <result property="endDate" column="end_date"/>
+        <result property="weedingArea" column="weeding_area"/>
+        <result property="operatorName" column="operator_name"/>
+        <result property="operatorPhone" column="operator_phone"/>
+        <result property="supervisorName" column="supervisor_name"/>
+        <result property="weedingImages" column="weeding_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select weeding_id, land_id, land_name, weeding_method, start_date, end_date, weeding_area, operator_name, operator_phone, supervisor_name, weeding_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_weeding_brush</sql>
+    <select id="selectForestWeedingBrushList" parameterType="ForestWeedingBrush" resultMap="ForestWeedingBrushResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestWeedingBrushById" parameterType="Long" resultMap="ForestWeedingBrushResult"><include refid="selectVo"/> where weeding_id = #{weedingId}</select>
+    <select id="selectForestWeedingBrushByLandId" parameterType="Long" resultMap="ForestWeedingBrushResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestWeedingBrush" parameterType="ForestWeedingBrush" useGeneratedKeys="true" keyProperty="weedingId">insert into forest_weeding_brush<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="weedingMethod != null and weedingMethod != ''">weeding_method,</if><if test="startDate != null">start_date,</if><if test="endDate != null">end_date,</if><if test="weedingArea != null">weeding_area,</if><if test="operatorName != null and operatorName != ''">operator_name,</if><if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if><if test="supervisorName != null and supervisorName != ''">supervisor_name,</if><if test="weedingImages != null and weedingImages != ''">weeding_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="weedingMethod != null and weedingMethod != ''">#{weedingMethod},</if><if test="startDate != null">#{startDate},</if><if test="endDate != null">#{endDate},</if><if test="weedingArea != null">#{weedingArea},</if><if test="operatorName != null and operatorName != ''">#{operatorName},</if><if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if><if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if><if test="weedingImages != null and weedingImages != ''">#{weedingImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestWeedingBrush" parameterType="ForestWeedingBrush">update forest_weeding_brush<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="weedingMethod != null">weeding_method = #{weedingMethod},</if><if test="startDate != null">start_date = #{startDate},</if><if test="endDate != null">end_date = #{endDate},</if><if test="weedingArea != null">weeding_area = #{weedingArea},</if><if test="operatorName != null">operator_name = #{operatorName},</if><if test="operatorPhone != null">operator_phone = #{operatorPhone},</if><if test="supervisorName != null">supervisor_name = #{supervisorName},</if><if test="weedingImages != null">weeding_images = #{weedingImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where weeding_id = #{weedingId}</update>
+    <delete id="deleteForestWeedingBrushById" parameterType="Long">update forest_weeding_brush set del_flag = '2' where weeding_id = #{weedingId}</delete>
+    <delete id="deleteForestWeedingBrushByIds" parameterType="String">update forest_weeding_brush set del_flag = '2' where weeding_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

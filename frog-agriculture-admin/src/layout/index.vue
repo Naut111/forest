@@ -12,11 +12,13 @@
         <settings />
       </right-panel>
     </div>
+    <ai-assistant />
   </div>
 </template>
 
 <script>
 import RightPanel from '@/components/RightPanel'
+import AiAssistant from '@/components/AiAssistant'
 import { AppMain, Navbar, Settings, Sidebar, TagsView } from './components'
 import ResizeMixin from './mixin/ResizeHandler'
 import { mapState } from 'vuex'
@@ -25,6 +27,7 @@ import variables from '@/assets/styles/variables.scss'
 export default {
   name: 'Layout',
   components: {
+    AiAssistant,
     AppMain,
     Navbar,
     RightPanel,

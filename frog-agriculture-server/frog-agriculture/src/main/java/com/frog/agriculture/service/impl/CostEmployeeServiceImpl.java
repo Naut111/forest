@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.CostEmployeeMapper;
 import com.frog.agriculture.domain.CostEmployee;
 import com.frog.agriculture.service.ICostEmployeeService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 人工工时Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class CostEmployeeServiceImpl implements ICostEmployeeService
      * @param costEmployee 人工工时
      * @return 人工工时
      */
+    @TenantScope
     @Override
     public List<CostEmployee> selectCostEmployeeList(CostEmployee costEmployee)
     {

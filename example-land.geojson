@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "测试地块 1",
+        "area": 100.5,
+        "landType": "1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [113.3245, 23.1234],
+            [113.3255, 23.1234],
+            [113.3255, 23.1244],
+            [113.3245, 23.1244],
+            [113.3245, 23.1234]
+          ]
+        ]
+      }
+    }
+  ]
+}

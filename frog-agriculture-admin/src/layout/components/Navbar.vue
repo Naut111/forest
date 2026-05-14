@@ -7,6 +7,9 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
+        <company-selector class="right-menu-item" />
+        <project-selector class="right-menu-item" />
+
         <search id="header-search" class="right-menu-item" />
 
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
@@ -48,6 +51,8 @@ import SizeSelect from '@/components/SizeSelect'
 import Search from '@/components/HeaderSearch'
 import RuoYiGit from '@/components/RuoYi/Git'
 import RuoYiDoc from '@/components/RuoYi/Doc'
+import CompanySelector from '@/components/CompanySelector'
+import ProjectSelector from '@/components/ProjectSelector'
 
 export default {
   components: {
@@ -58,7 +63,9 @@ export default {
     SizeSelect,
     Search,
     RuoYiGit,
-    RuoYiDoc
+    RuoYiDoc,
+    CompanySelector,
+    ProjectSelector
   },
   computed: {
     ...mapGetters([

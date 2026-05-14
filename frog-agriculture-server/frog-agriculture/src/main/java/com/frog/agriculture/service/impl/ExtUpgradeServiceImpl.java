@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.ExtUpgradeMapper;
 import com.frog.agriculture.domain.ExtUpgrade;
 import com.frog.agriculture.service.IExtUpgradeService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * App升级Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class ExtUpgradeServiceImpl implements IExtUpgradeService
      * @param extUpgrade App升级
      * @return App升级
      */
+    @TenantScope
     @Override
     public List<ExtUpgrade> selectExtUpgradeList(ExtUpgrade extUpgrade)
     {

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.AssetDataMapper">
+    
+    <resultMap type="AssetData" id="AssetDataResult">
+        <result property="assetId"    column="asset_id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="itemCode"    column="item_code"    />
+        <result property="itemName"    column="item_name"    />
+        <result property="itemType"    column="item_type"    />
+        <result property="currentAmount"    column="current_amount"    />
+        <result property="previousAmount"    column="previous_amount"    />
+        <result property="yearAccumulated"    column="year_accumulated"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="sortOrder"    column="sort_order"    />
+        <result property="reportDate"    column="report_date"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectAssetDataVo">
+        select asset_id, project_id, project_name, item_code, item_name, item_type, current_amount, previous_amount, year_accumulated, parent_id, sort_order, report_date, remark, company_id, del_flag, create_by, create_time, update_by, update_time
+        from asset_data
+    </sql>
+
+    <select id="selectAssetDataList" parameterType="AssetData" resultMap="AssetDataResult">
+        <include refid="selectAssetDataVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="companyId != null">
+                AND company_id = #{companyId}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                AND project_name like concat('%', #{projectName}, '%')
+            </if>
+            <if test="itemType != null and itemType != ''">
+                AND item_type = #{itemType}
+            </if>
+            <if test="reportDate != null">
+                AND report_date = #{reportDate}
+            </if>
+        </where>
+        order by sort_order, asset_id
+    </select>
+    
+    <select id="selectAssetDataById" parameterType="Long" resultMap="AssetDataResult">
+        <include refid="selectAssetDataVo"/>
+        where asset_id = #{assetId} and del_flag = '0'
+    </select>
+        
+    <insert id="insertAssetData" parameterType="AssetData" useGeneratedKeys="true" keyProperty="assetId">
+        insert into asset_data
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">project_id,</if>
+            <if test="projectName != null and projectName != ''">project_name,</if>
+            <if test="itemCode != null and itemCode != ''">item_code,</if>
+            <if test="itemName != null and itemName != ''">item_name,</if>
+            <if test="itemType != null and itemType != ''">item_type,</if>
+            <if test="currentAmount != null">current_amount,</if>
+            <if test="previousAmount != null">previous_amount,</if>
+            <if test="yearAccumulated != null">year_accumulated,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="sortOrder != null">sort_order,</if>
+            <if test="reportDate != null">report_date,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="projectName != null and projectName != ''">#{projectName},</if>
+            <if test="itemCode != null and itemCode != ''">#{itemCode},</if>
+            <if test="itemName != null and itemName != ''">#{itemName},</if>
+            <if test="itemType != null and itemType != ''">#{itemType},</if>
+            <if test="currentAmount != null">#{currentAmount},</if>
+            <if test="previousAmount != null">#{previousAmount},</if>
+            <if test="yearAccumulated != null">#{yearAccumulated},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+            <if test="reportDate != null">#{reportDate},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAssetData" parameterType="AssetData">
+        update asset_data
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="projectName != null and projectName != ''">project_name = #{projectName},</if>
+            <if test="itemCode != null and itemCode != ''">item_code = #{itemCode},</if>
+            <if test="itemName != null and itemName != ''">item_name = #{itemName},</if>
+            <if test="itemType != null and itemType != ''">item_type = #{itemType},</if>
+            <if test="currentAmount != null">current_amount = #{currentAmount},</if>
+            <if test="previousAmount != null">previous_amount = #{previousAmount},</if>
+            <if test="yearAccumulated != null">year_accumulated = #{yearAccumulated},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="reportDate != null">report_date = #{reportDate},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where asset_id = #{assetId}
+    </update>
+
+    <delete id="deleteAssetDataById" parameterType="Long">
+        delete from asset_data where asset_id = #{assetId}
+    </delete>
+
+    <delete id="deleteAssetDataByIds" parameterType="String">
+        delete from asset_data where asset_id in 
+        <foreach item="assetId" collection="array" open="(" separator="," close=")">
+            #{assetId}
+        </foreach>
+    </delete>
+</mapper>

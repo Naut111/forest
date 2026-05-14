@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.TaskLogMapper;
 import com.frog.agriculture.domain.TaskLog;
 import com.frog.agriculture.service.ITaskLogService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 批次任务日志Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class TaskLogServiceImpl implements ITaskLogService
      * @param taskLog 批次任务日志
      * @return 批次任务日志
      */
+    @TenantScope
     @Override
     public List<TaskLog> selectTaskLogList(TaskLog taskLog)
     {

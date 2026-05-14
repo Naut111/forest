@@ -13,6 +13,7 @@ import com.frog.agriculture.mapper.TraceRecordMapper;
 import com.frog.agriculture.domain.TraceRecord;
 import com.frog.agriculture.service.ITraceRecordService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 溯源码查询记录Service业务层处理
  * 
@@ -45,6 +46,7 @@ public class TraceRecordServiceImpl implements ITraceRecordService
      * @param traceRecord 溯源码查询记录
      * @return 溯源码查询记录
      */
+    @TenantScope
     @Override
     public List<TraceRecord> selectTraceRecordList(TraceRecord traceRecord)
     {

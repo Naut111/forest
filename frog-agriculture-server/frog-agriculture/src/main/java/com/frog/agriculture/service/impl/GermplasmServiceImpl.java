@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.GermplasmMapper;
 import com.frog.agriculture.domain.Germplasm;
 import com.frog.agriculture.service.IGermplasmService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 种质Service业务层处理
  *
@@ -39,6 +40,7 @@ public class GermplasmServiceImpl implements IGermplasmService
      * @param germplasm 种质
      * @return 种质
      */
+    @TenantScope
     @Override
     public List<Germplasm> selectGermplasmList(Germplasm germplasm)
     {

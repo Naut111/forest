@@ -25,10 +25,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectExtUpgradeVo">
-        select record_id, update_type, is_force_update, android_url, ios_url, con, version, wgt_version, version_name, version_code, test_user, is_current, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from ext_upgrade
+        select record_id, update_type, is_force_update, android_url, ios_url, con, version, wgt_version, version_name, version_code, test_user, is_current, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from ext_upgrade
     </sql>
 
     <select id="selectExtUpgradeList" parameterType="ExtUpgrade" resultMap="ExtUpgradeResult">
@@ -48,6 +49,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="status != null  and status != ''"> and status = #{status}</if>
             <if test="orderNum != null "> and order_num = #{orderNum}</if>
 and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
     
@@ -78,6 +81,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="updateType != null">#{updateType},</if>
@@ -99,6 +103,7 @@ and del_flag = 0
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
          </trim>
     </insert>
 
@@ -124,6 +129,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where record_id = #{recordId}
     </update>

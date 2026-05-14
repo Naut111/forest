@@ -78,6 +78,36 @@
             <version>${frog.version}</version>
         </dependency>
 
+        <!-- AI智能模块-->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-ai</artifactId>
+        </dependency>
+
+        <!-- 凭证/证据链模块-->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-credential</artifactId>
+        </dependency>
+
+        <!-- 财务模块-->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-finance</artifactId>
+        </dependency>
+
+        <!-- 林业模块-->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-forestry</artifactId>
+        </dependency>
+
+        <!-- 畜牧养殖模块-->
+        <dependency>
+            <groupId>com.frog</groupId>
+            <artifactId>frog-livestock</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>

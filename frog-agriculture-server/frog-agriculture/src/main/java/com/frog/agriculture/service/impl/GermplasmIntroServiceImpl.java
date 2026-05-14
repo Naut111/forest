@@ -8,6 +8,7 @@ import com.frog.agriculture.mapper.GermplasmIntroMapper;
 import com.frog.agriculture.domain.GermplasmIntro;
 import com.frog.agriculture.service.IGermplasmIntroService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 种质介绍Service业务层处理
  *
@@ -38,6 +39,7 @@ public class GermplasmIntroServiceImpl implements IGermplasmIntroService
      * @param germplasmIntro 种质介绍
      * @return 种质介绍
      */
+    @TenantScope
     @Override
     public List<GermplasmIntro> selectGermplasmIntroList(GermplasmIntro germplasmIntro)
     {

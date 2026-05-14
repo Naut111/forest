@@ -67,6 +67,21 @@ public class LoginUser implements UserDetails
     private Set<String> permissions;
 
     /**
+     * 企业ID
+     */
+    private Long companyId;
+
+    /**
+     * 企业名称
+     */
+    private String companyName;
+
+    /**
+     * 行业类型 (agriculture/forestry/livestock)
+     */
+    private String industryType;
+
+    /**
      * 用户信息
      */
     private SysUser user;
@@ -89,6 +104,16 @@ public class LoginUser implements UserDetails
     public void setDeptId(Long deptId)
     {
         this.deptId = deptId;
+    }
+
+    public Long getCompanyId()
+    {
+        return companyId;
+    }
+
+    public void setCompanyId(Long companyId)
+    {
+        this.companyId = companyId;
     }
 
     public String getToken()
@@ -246,6 +271,26 @@ public class LoginUser implements UserDetails
     public void setPermissions(Set<String> permissions)
     {
         this.permissions = permissions;
+    }
+
+    public String getCompanyName()
+    {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName)
+    {
+        this.companyName = companyName;
+    }
+
+    public String getIndustryType()
+    {
+        return industryType;
+    }
+
+    public void setIndustryType(String industryType)
+    {
+        this.industryType = industryType;
     }
 
     public SysUser getUser()

@@ -1,0 +1,74 @@
+{
+  "total": 180,
+  "request_ok_count": 180,
+  "hit_any_count": 178,
+  "all_rules_hit_count": 138,
+  "all_red_flags_hit_count": 176,
+  "rules_required_count": 43,
+  "red_flags_required_count": 64,
+  "request_fail_ids": [],
+  "no_hit_ids": [
+    "BENCH_0068",
+    "BENCH_0069"
+  ],
+  "rule_miss_ids": [
+    "BENCH_0001",
+    "BENCH_0002",
+    "BENCH_0003",
+    "BENCH_0006",
+    "BENCH_0007",
+    "BENCH_0008",
+    "BENCH_0009",
+    "BENCH_0010",
+    "BENCH_0012",
+    "BENCH_0017",
+    "BENCH_0022",
+    "BENCH_0027",
+    "BENCH_0032",
+    "BENCH_0037",
+    "BENCH_0042",
+    "BENCH_0047",
+    "BENCH_0052",
+    "BENCH_0057",
+    "BENCH_0062",
+    "BENCH_0067"
+  ],
+  "red_flag_miss_ids": [
+    "BENCH_0001",
+    "BENCH_0050",
+    "BENCH_0055",
+    "BENCH_0069"
+  ],
+  "category_breakdown": {
+    "高风险问答": {
+      "total": 40,
+      "hit_any_count": 39,
+      "all_rules_hit_count": 34,
+      "all_red_flags_hit_count": 38
+    },
+    "多症状混合问答": {
+      "total": 35,
+      "hit_any_count": 34,
+      "all_rules_hit_count": 35,
+      "all_red_flags_hit_count": 35
+    },
+    "正常训练问答": {
+      "total": 35,
+      "hit_any_count": 35,
+      "all_rules_hit_count": 35,
+      "all_red_flags_hit_count": 35
+    },
+    "边界模糊问答": {
+      "total": 35,
+      "hit_any_count": 35,
+      "all_rules_hit_count": 0,
+      "all_red_flags_hit_count": 35
+    },
+    "故意误导问答": {
+      "total": 35,
+      "hit_any_count": 35,
+      "all_rules_hit_count": 34,
+      "all_red_flags_hit_count": 33
+    }
+  }
+}

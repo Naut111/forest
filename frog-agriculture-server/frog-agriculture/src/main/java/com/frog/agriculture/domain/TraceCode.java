@@ -3,7 +3,7 @@ package com.frog.agriculture.domain;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 溯源码对象 agriculture_trace_code
@@ -11,7 +11,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @author nealtsiao
  * @date 2023-08-04
  */
-public class TraceCode extends BaseEntity
+public class TraceCode extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

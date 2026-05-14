@@ -123,40 +123,16 @@ Vue.use(Element, {
 Vue.config.productionTip = false
 
 
-//高德地图
-import AMapLoader from "@amap/amap-jsapi-loader";
-  window._AMapSecurityConfig = {
-    securityJsCode: process.env.VUE_APP_GAO_DE_SECURITYJSCODE,
-  }
-  AMapLoader.load({//TODO: 地图引入方式待优化
-    key: process.env.VUE_APP_GAO_DE_KEY, // 申请好的Web端开发者Key，首次调用 load 时必填
-    version: "2.0", // 指定要加载的 JSAPI 的版本，缺省时默认为 1.4.15
-    plugins: [
-      "AMap.Scale",
-      "AMap.ToolBar",
-      "AMap.MapType",
-      "AMap.PlaceSearch",
-      "AMap.PolygonEditor",
-      "AMap.Geocoder",
-      "AMap.RangingTool"
-    ], // 需要使用的的插件列表，如比例尺'AMap.Scale'等
-    AMapUI: {
-      version: "1.1",
-      plugins: ["overlay/SimpleMarker"],
-    },
-    Loca: {
-      // 是否加载 Loca， 缺省不加载
-      version: "2.0.0", // Loca 版本，缺省 1.3.2
-    },
-  }).then(map=>{
-    new Vue({
-      el: '#app',
-      router,
-      store,
-      render: h => h(App)
-    })
-    Vue.prototype.AMap = map;
-  })
+// Cesium 三维地图
+import cesiumMap from '@/utils/cesiumMap'
+Vue.prototype.$cesiumMap = cesiumMap
+
+new Vue({
+  el: '#app',
+  router,
+  store,
+  render: h => h(App)
+})
 // 表格带边框
 Element.Table.props.border = {
   default:true,

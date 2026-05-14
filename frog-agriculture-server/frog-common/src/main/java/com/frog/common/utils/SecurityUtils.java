@@ -45,6 +45,22 @@ public class SecurityUtils
     }
     
     /**
+     * 获取企业ID
+     **/
+    public static Long getCompanyId()
+    {
+        try
+        {
+            LoginUser loginUser = getLoginUser();
+            return loginUser.getCompanyId();
+        }
+        catch (Exception e)
+        {
+            return 0L;
+        }
+    }
+
+    /**
      * 获取用户账户
      **/
     public static String getUsername()

@@ -1,5 +1,10 @@
 'use strict'
 const path = require('path')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
+const webpack = require('webpack')
+
+const cesiumSource = 'node_modules/cesium/Source'
+const cesiumBuild = 'node_modules/cesium/Build/Cesium'
 
 function resolve(dir) {
   return path.join(__dirname, dir)
@@ -32,6 +37,14 @@ module.exports = {
     open: true,
     proxy: {
       // detail: https://cli.vuejs.org/config/#devserver-proxy
+      // KB 平台代理（必须在 VUE_APP_BASE_API 之前匹配）
+      [process.env.VUE_APP_BASE_API + '/api/kb']: {
+        target: 'http://localhost:18080',
+        changeOrigin: true,
+        pathRewrite: {
+          ['^' + process.env.VUE_APP_BASE_API]: ''
+        }
+      },
       [process.env.VUE_APP_BASE_API]: {
         target: process.env.VUE_APP_SERVER_API_URL,
         changeOrigin: true,
@@ -49,11 +62,34 @@ module.exports = {
   },
   configureWebpack: {
     name: name,
+    output: {
+      sourcePrefix: ' '
+    },
+    amd: {
+      toUrlUndefined: true
+    },
     resolve: {
       alias: {
-        '@': resolve('src')
+        '@': resolve('src'),
+        'cesium': path.resolve(__dirname, cesiumSource),
       }
     },
+    plugins: [
+      new CopyWebpackPlugin({
+        patterns: [
+          { from: path.join(cesiumBuild, 'Workers'), to: 'Workers' },
+          { from: path.join(cesiumBuild, 'Assets'), to: 'Assets' },
+          { from: path.join(cesiumBuild, 'Widgets'), to: 'Widgets' },
+          { from: path.join(cesiumBuild, 'ThirdParty'), to: 'ThirdParty' },
+        ]
+      }),
+      new webpack.DefinePlugin({
+        CESIUM_BASE_URL: JSON.stringify('/')
+      })
+    ],
+    module: {
+      unknownContextCritical: false
+    }
   },
   chainWebpack(config) {
     config.plugins.delete('preload') // TODO: need test

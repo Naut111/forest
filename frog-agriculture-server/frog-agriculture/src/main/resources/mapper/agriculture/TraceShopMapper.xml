@@ -23,10 +23,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectTraceShopVo">
-        select shop_id, shop_name, shop_type, shop_img, shop_address, shop_coordinate, shop_contacts, shop_tel, shop_url, shop_des, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_trace_shop
+        select shop_id, shop_name, shop_type, shop_img, shop_address, shop_coordinate, shop_contacts, shop_tel, shop_url, shop_des, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_trace_shop
     </sql>
 
     <select id="selectTraceShopList" parameterType="TraceShop" resultMap="TraceShopResult">
@@ -34,6 +35,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>  
             <if test="shopName != null  and shopName != ''"> and shop_name like concat('%', #{shopName}, '%')</if>
 and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
     
@@ -62,6 +65,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="shopName != null and shopName != ''">#{shopName},</if>
@@ -81,6 +85,7 @@ and del_flag = 0
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
          </trim>
     </insert>
 
@@ -104,6 +109,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where shop_id = #{shopId}
     </update>

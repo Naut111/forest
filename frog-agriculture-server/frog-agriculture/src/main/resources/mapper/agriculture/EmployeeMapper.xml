@@ -20,10 +20,11 @@
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectEmployeeVo">
-        select employee_id, employee_code, employee_name, employee_type, employee_tel, employee_sex, employee_address, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_employee
+        select employee_id, employee_code, employee_name, employee_type, employee_tel, employee_sex, employee_address, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_employee
     </sql>
 
     <select id="selectEmployeeList" parameterType="Employee" resultMap="EmployeeResult">
@@ -33,6 +34,8 @@
             <if test="employeeName != null  and employeeName != ''"> and employee_name like concat('%', #{employeeName}, '%')</if>
             <if test="employeeTel != null  and employeeTel != ''"> and employee_tel like concat('%', #{employeeTel}, '%')</if>
             and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
 
@@ -58,7 +61,8 @@
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null">del_flag,</if>
-        </trim>
+            <if test="companyId != null">company_id,</if>
+         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="employeeCode != null and employeeCode != ''">#{employeeCode},</if>
             <if test="employeeName != null and employeeName != ''">#{employeeName},</if>
@@ -74,7 +78,8 @@
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null">#{delFlag},</if>
-        </trim>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
     </insert>
 
     <update id="updateEmployee" parameterType="Employee">
@@ -94,6 +99,7 @@
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where employee_id = #{employeeId}
     </update>

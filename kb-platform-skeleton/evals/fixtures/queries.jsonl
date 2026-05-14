@@ -1,0 +1,1 @@
+{"id":"q_sample_001","query":"数字经济 数据产品 挖掘 的关键流程是什么？","dataset_ids":["ds_digital_economy_v1"],"sources":["ragflow","mcp"],"topk":5,"relevant":[{"dataset_id":"ds_digital_economy_v1","doc_id":"doc_replace_me"}]}

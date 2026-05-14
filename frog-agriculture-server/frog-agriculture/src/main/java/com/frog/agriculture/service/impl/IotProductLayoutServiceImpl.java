@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.IotProductLayoutMapper;
 import com.frog.agriculture.domain.IotProductLayout;
 import com.frog.agriculture.service.IIotProductLayoutService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 产品布局Service业务层处理
  * 
@@ -27,6 +28,7 @@ public class IotProductLayoutServiceImpl implements IIotProductLayoutService
      * @param iotProductLayout 产品布局
      * @return 产品布局
      */
+    @TenantScope
     @Override
     public List<IotProductLayout> selectIotProductLayoutList(IotProductLayout iotProductLayout)
     {

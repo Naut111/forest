@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.TraceStaffMapper;
 import com.frog.agriculture.domain.TraceStaff;
 import com.frog.agriculture.service.ITraceStaffService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 溯源人员Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class TraceStaffServiceImpl implements ITraceStaffService
      * @param traceStaff 溯源人员
      * @return 溯源人员
      */
+    @TenantScope
     @Override
     public List<TraceStaff> selectTraceStaffList(TraceStaff traceStaff)
     {

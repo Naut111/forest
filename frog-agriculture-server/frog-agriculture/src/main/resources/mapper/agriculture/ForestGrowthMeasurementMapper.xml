@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestGrowthMeasurementMapper">
+    <resultMap type="ForestGrowthMeasurement" id="ForestGrowthMeasurementResult">
+        <result property="measurementId" column="measurement_id"/>
+        <result property="landId" column="land_id"/>
+        <result property="landName" column="land_name"/>
+        <result property="measurementDate" column="measurement_date"/>
+        <result property="sampleCount" column="sample_count"/>
+        <result property="avgHeight" column="avg_height"/>
+        <result property="avgDbh" column="avg_dbh"/>
+        <result property="avgCrownWidth" column="avg_crown_width"/>
+        <result property="heightGrowth" column="height_growth"/>
+        <result property="dbhGrowth" column="dbh_growth"/>
+        <result property="inspectorName" column="inspector_name"/>
+        <result property="measurementImages" column="measurement_images"/>
+        <result property="remark" column="remark"/>
+        <result property="companyId" column="company_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <sql id="selectVo">select measurement_id, land_id, land_name, measurement_date, sample_count, avg_height, avg_dbh, avg_crown_width, height_growth, dbh_growth, inspector_name, measurement_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_growth_measurement</sql>
+    <select id="selectForestGrowthMeasurementList" parameterType="ForestGrowthMeasurement" resultMap="ForestGrowthMeasurementResult"><include refid="selectVo"/><where>del_flag = '0'<if test="landId != null"> AND land_id = #{landId}</if><if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if></where>ORDER BY create_time DESC</select>
+    <select id="selectForestGrowthMeasurementById" parameterType="Long" resultMap="ForestGrowthMeasurementResult"><include refid="selectVo"/> where measurement_id = #{measurementId}</select>
+    <select id="selectForestGrowthMeasurementByLandId" parameterType="Long" resultMap="ForestGrowthMeasurementResult"><include refid="selectVo"/> where land_id = #{landId} AND del_flag = '0'</select>
+    <insert id="insertForestGrowthMeasurement" parameterType="ForestGrowthMeasurement" useGeneratedKeys="true" keyProperty="measurementId">insert into forest_growth_measurement<trim prefix="(" suffix=")" suffixOverrides=","><if test="landId != null">land_id,</if><if test="landName != null and landName != ''">land_name,</if><if test="measurementDate != null">measurement_date,</if><if test="sampleCount != null">sample_count,</if><if test="avgHeight != null">avg_height,</if><if test="avgDbh != null">avg_dbh,</if><if test="avgCrownWidth != null">avg_crown_width,</if><if test="heightGrowth != null">height_growth,</if><if test="dbhGrowth != null">dbh_growth,</if><if test="inspectorName != null and inspectorName != ''">inspector_name,</if><if test="measurementImages != null and measurementImages != ''">measurement_images,</if><if test="remark != null and remark != ''">remark,</if><if test="companyId != null">company_id,</if></trim><trim prefix="values (" suffix=")" suffixOverrides=","><if test="landId != null">#{landId},</if><if test="landName != null and landName != ''">#{landName},</if><if test="measurementDate != null">#{measurementDate},</if><if test="sampleCount != null">#{sampleCount},</if><if test="avgHeight != null">#{avgHeight},</if><if test="avgDbh != null">#{avgDbh},</if><if test="avgCrownWidth != null">#{avgCrownWidth},</if><if test="heightGrowth != null">#{heightGrowth},</if><if test="dbhGrowth != null">#{dbhGrowth},</if><if test="inspectorName != null and inspectorName != ''">#{inspectorName},</if><if test="measurementImages != null and measurementImages != ''">#{measurementImages},</if><if test="remark != null and remark != ''">#{remark},</if><if test="companyId != null">#{companyId},</if></trim></insert>
+    <update id="updateForestGrowthMeasurement" parameterType="ForestGrowthMeasurement">update forest_growth_measurement<trim prefix="SET" suffixOverrides=","><if test="landId != null">land_id = #{landId},</if><if test="landName != null">land_name = #{landName},</if><if test="measurementDate != null">measurement_date = #{measurementDate},</if><if test="sampleCount != null">sample_count = #{sampleCount},</if><if test="avgHeight != null">avg_height = #{avgHeight},</if><if test="avgDbh != null">avg_dbh = #{avgDbh},</if><if test="avgCrownWidth != null">avg_crown_width = #{avgCrownWidth},</if><if test="heightGrowth != null">height_growth = #{heightGrowth},</if><if test="dbhGrowth != null">dbh_growth = #{dbhGrowth},</if><if test="inspectorName != null">inspector_name = #{inspectorName},</if><if test="measurementImages != null">measurement_images = #{measurementImages},</if><if test="remark != null">remark = #{remark},</if><if test="companyId != null">company_id = #{companyId},</if>update_time = sysdate()</trim>where measurement_id = #{measurementId}</update>
+    <delete id="deleteForestGrowthMeasurementById" parameterType="Long">update forest_growth_measurement set del_flag = '2' where measurement_id = #{measurementId}</delete>
+    <delete id="deleteForestGrowthMeasurementByIds" parameterType="String">update forest_growth_measurement set del_flag = '2' where measurement_id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach></delete>
+</mapper>

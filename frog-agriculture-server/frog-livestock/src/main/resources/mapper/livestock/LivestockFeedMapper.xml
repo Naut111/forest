@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.livestock.mapper.LivestockFeedMapper">
+
+    <resultMap type="com.frog.livestock.domain.LivestockFeed" id="LivestockFeedResult">
+        <result property="feedId"    column="feed_id"    />
+        <result property="feedName"    column="feed_name"    />
+        <result property="feedType"    column="feed_type"    />
+        <result property="specification"    column="specification"    />
+        <result property="unit"    column="unit"    />
+        <result property="stockQuantity"    column="stock_quantity"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="supplier"    column="supplier"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="companyId"    column="company_id"    />
+    </resultMap>
+
+    <sql id="selectLivestockFeedVo">
+        select feed_id, feed_name, feed_type, specification, unit, stock_quantity, unit_price, supplier, remark, status, create_by, create_time, update_by, update_time, company_id from livestock_feed
+    </sql>
+
+    <select id="selectLivestockFeedList" parameterType="com.frog.livestock.domain.LivestockFeed" resultMap="LivestockFeedResult">
+        <include refid="selectLivestockFeedVo"/>
+        <where>
+            <if test="feedName != null  and feedName != ''"> and feed_name like concat('%', #{feedName}, '%')</if>
+            <if test="feedType != null  and feedType != ''"> and feed_type = #{feedType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            ${params.tenantScope}
+        </where>
+    </select>
+
+    <select id="selectLivestockFeedByFeedId" parameterType="Long" resultMap="LivestockFeedResult">
+        <include refid="selectLivestockFeedVo"/>
+        where feed_id = #{feedId}
+    </select>
+
+    <insert id="insertLivestockFeed" parameterType="com.frog.livestock.domain.LivestockFeed" useGeneratedKeys="true" keyProperty="feedId">
+        insert into livestock_feed
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="feedName != null and feedName != ''">feed_name,</if>
+            <if test="feedType != null and feedType != ''">feed_type,</if>
+            <if test="specification != null and specification != ''">specification,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="stockQuantity != null">stock_quantity,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="supplier != null and supplier != ''">supplier,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="feedName != null and feedName != ''">#{feedName},</if>
+            <if test="feedType != null and feedType != ''">#{feedType},</if>
+            <if test="specification != null and specification != ''">#{specification},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="stockQuantity != null">#{stockQuantity},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="supplier != null and supplier != ''">#{supplier},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLivestockFeed" parameterType="com.frog.livestock.domain.LivestockFeed">
+        update livestock_feed
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="feedName != null and feedName != ''">feed_name = #{feedName},</if>
+            <if test="feedType != null and feedType != ''">feed_type = #{feedType},</if>
+            <if test="specification != null and specification != ''">specification = #{specification},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="stockQuantity != null">stock_quantity = #{stockQuantity},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="supplier != null and supplier != ''">supplier = #{supplier},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+        </trim>
+        where feed_id = #{feedId}
+    </update>
+
+    <delete id="deleteLivestockFeedByFeedId" parameterType="Long">
+        delete from livestock_feed where feed_id = #{feedId}
+    </delete>
+
+    <delete id="deleteLivestockFeedByFeedIds" parameterType="String">
+        delete from livestock_feed where feed_id in
+        <foreach item="feedId" collection="array" open="(" separator="," close=")">
+            #{feedId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.ai.mapper.AiChatSessionMapper">
+
+    <resultMap type="com.frog.ai.domain.AiChatSession" id="AiChatSessionResult">
+        <result property="sessionId"  column="session_id" />
+        <result property="userId"     column="user_id" />
+        <result property="title"      column="title" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <select id="selectSessionsByUserId" resultMap="AiChatSessionResult">
+        select session_id, user_id, title, create_time, update_time
+        from ai_chat_session
+        where user_id = #{userId}
+        order by update_time desc
+    </select>
+
+    <select id="selectSessionById" resultMap="AiChatSessionResult">
+        select session_id, user_id, title, create_time, update_time
+        from ai_chat_session
+        where session_id = #{sessionId}
+    </select>
+
+    <insert id="insertSession" parameterType="com.frog.ai.domain.AiChatSession" useGeneratedKeys="true" keyProperty="sessionId">
+        insert into ai_chat_session (user_id, title, create_time, update_time)
+        values (#{userId}, #{title}, #{createTime}, #{updateTime})
+    </insert>
+
+    <delete id="deleteSession">
+        delete from ai_chat_session where session_id = #{sessionId}
+    </delete>
+
+    <update id="updateSessionTime">
+        update ai_chat_session set update_time = #{updateTime} where session_id = #{sessionId}
+    </update>
+
+</mapper>

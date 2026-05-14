@@ -57,9 +57,8 @@
 </template>
 
 <script>
-import AMapLoader from "@amap/amap-jsapi-loader";
+import { initViewer, addPolygon, addMarker, enablePointPick, flyTo, clearAll, destroy, Cesium } from '@/utils/cesiumMap'
 import {listLand} from "@/api/agriculture/land";
-
 
 export default {
   name:"PointSelect",
@@ -76,46 +75,24 @@ export default {
   data() {
     return {
       areaId:null,
-      type:true,//搜索状态切换
-      address:null,//搜索地址
+      type:true,
+      address:null,
       xValue:null,
       yValue:null,
       place:[],
       isShow:false,
-      area:[],//地块数据
-      // 地块覆盖物数组
+      area:[],
       overlayGroup:[],
-      // 地块和名称数组
       areaModule:[],
       visible:false,
       pointShow:false,
       container:null,
       marker:[],
-      markerInfo:null
+      markerInfo:null,
+      pickTool:null,
     }
   },
-  // async mounted() {
-  //   //获去地块数据
-  //   let res = await listLand()
-  //   this.area=res.rows
-
-  //   //地图初始化
-  //   this.initMap()
-
-  // },
   watch:{
-    // value:{
-    //     handler(value){
-    //         if (value) {
-    //             let lnglat={
-    //               lng:value.split(",")[0],
-    //               lat:value.split(",")[1]
-    //             }
-    //             this.setPoint(lnglat)
-    //         }
-    //     },
-    //     immediate:true
-    // },
     isShow:{
       handler(value){
         if (value) {
@@ -125,96 +102,52 @@ export default {
       }
     }
   },
+  beforeDestroy() {
+    if (this.pickTool) { this.pickTool.stop(); }
+    if (this.viewer) { destroy(this.viewer); this.viewer = null; }
+  },
   methods: {
     /** 初始化map */
     async initMap() {
-      this.map = new this.AMap.Map("indexMap", {
-        //设置地图容器id
-        mapStyle: "amap://styles/802500eb9c17892dd91047988cc1ece1",
-        zoom: 15, //初始化地图级别
-        center: [120.15066,33.349802], //初始化地图中心点位置
-        layers: [
-          new this.AMap.TileLayer.Satellite()
-        ],
-        doubleClickZoom:false,
-      });
-      /* 搜索 */
-      this.placeSearch = new this.AMap.PlaceSearch({city:'全国'});
-      /* 逆地址解析 */
-      this.geocoder = new this.AMap.Geocoder({
-        city: "全国"
-      });
-      this.visible=true
-      let res = await listLand()
-      this.area=res.rows
-        this.createAreaPolygon()
-      if (this.value) {
-        let lnglat={
-          lng:this.value.split(",")[0],
-          lat:this.value.split(",")[1]
+      this.visible = true;
+      // Wait for DOM to render the dialog
+      this.$nextTick(async () => {
+        this.viewer = initViewer("indexMap");
+        flyTo(this.viewer, 120.15066, 33.349802, 1500);
+
+        let res = await listLand();
+        this.area = res.rows;
+        this.createAreaPolygon();
+
+        if (this.value) {
+          let parts = this.value.split(",");
+          let lng = Number(parts[0]);
+          let lat = Number(parts[1]);
+          this.setPoint(lng, lat);
         }
-        this.setPoint(lnglat)
-      }
+
+        // Enable point picking
+        this.pickTool = enablePointPick(this.viewer, (lng, lat) => {
+          this.setPoint(lng, lat);
+        });
+      });
     },
     /* 创建地块 */
     createAreaPolygon(){
-      let label=[]
       this.overlayGroup = []
       this.areaModule = []
       this.area.forEach(item => {
         if (item.landPath) {
-          let path = [],pointList=[]
-          item.landPath.split("|").forEach(point=>{
-            path.push(new this.AMap.LngLat(point.split(",")[0],point.split(",")[1]))
-            pointList.push([Number(point.split(",")[0]),Number(point.split(",")[1])])
-          })
-          let polygon =new this.AMap.Polygon({
-              path: path,
-              fillColor: item.fillColor,
-              fillOpacity:item.fillOpacity,
-              strokeColor: item.strokeColor,
-              strokeWeight:item.strokeWeight,
-              strokeOpacity:item.strokeOpacity,
-              extData:{
-                landId:item.landId
-              }
-          })
-          this.overlayGroup.push(polygon)
-          //添加地块名称
-          label.push(new this.AMap.Text({
-            text:item.landName,
-            anchor:"center",
-            position: this.getAreaCenter(pointList),
-            style:{
-              "background":"transparent",
-              "color":"#fff",
-              "border":"none"
-            }
-          }))
+          let pathStr = item.landPath.replace(/\|/g, ';');
+          let entity = addPolygon(this.viewer, pathStr, {
+            fillColor: item.fillColor,
+            fillOpacity: item.fillOpacity,
+            strokeColor: item.strokeColor,
+            strokeOpacity: item.strokeOpacity,
+          }, { name: item.landName, id: item.landId });
+          if (entity) this.overlayGroup.push(entity);
         }
       });
-      //地块覆盖物群组
-      this.AreaPolygonGroup=new this.AMap.OverlayGroup(this.overlayGroup)
-
-      this.areaModule.push({
-        label:"地块",
-        show:true,
-        layer:this.AreaPolygonGroup
-      })
-      //地块名称图层
-      this.AreaLabelGroup=new this.AMap.OverlayGroup(label)
-      this.areaModule.push({
-        label:"名称",
-        show:true,
-        layer:this.AreaLabelGroup
-      })
-
-      this.map.add(this.AreaLabelGroup);
-      this.map.add(this.AreaPolygonGroup);
-      this.map.on("click",this.clickOn)
-      this.overlayGroup.forEach((item)=>{
-        item.on("click",this.clickOn)
-      })
     },
     changeType(){
       this.type=!this.type
@@ -224,112 +157,53 @@ export default {
       this.place=[]
     },
     analysis(){
-      this.geocoder.getAddress(new this.AMap.LngLat(this.xValue, this.yValue), (status, result) => {
-        if (status === "complete" && result.info === "OK") {
-          this.place=[]
-          this.place.push(result.regeocode.formattedAddress)
-        }
-      });
+      if (this.xValue && this.yValue) {
+        this.place = [`经度: ${this.xValue}, 纬度: ${this.yValue}`];
+      }
     },
     goTo(){
-      this.map.panTo([this.xValue, this.yValue]);
+      if (this.xValue && this.yValue) {
+        flyTo(this.viewer, Number(this.xValue), Number(this.yValue), 1500);
+      }
     },
     /** 位置查询处理 */
     fetchLocationData(queryString, cb) {
-      if (queryString) {
-        clearTimeout(this.timer);
-        // 延迟 1.2 s
-        this.timer = setTimeout(() => {
-          this.placeSearch.search(queryString, (status, result) => {
-            if (status === 'complete') {
-              cb(result.poiList.pois.map(item => ({ ...item, value: item.address })))
-            }
-            else {
-              cb([])
-            }
-          });
-        }, 1200);
-      } else {
-        cb([]);
-      }
+      cb([]);
     },
     /** handle select */
     handleSelect(item) {
-        const { map, searchOverlays } = this;
-        const { location, address } = item;
-        const { lng, lat } = location;
-        map.panTo([lng, lat]);
-    },
-    //计算覆盖物中心点
-    getAreaCenter(location) {
-      var total = location.length;
-      var X = 0,
-        Y = 0,
-        Z = 0;
-      location.forEach( lnglat => {
-        var lng = (lnglat [0] * Math.PI) / 180;
-        var lat = (lnglat [1] * Math.PI) / 180;
-        var x, y, z;
-        x = Math.cos(lat) * Math.cos(lng);
-        y = Math.cos(lat) * Math.sin(lng);
-        z = Math.sin(lat);
-        X += x;
-        Y += y;
-        Z += z;
-      });
-      X = X / total;
-      Y = Y / total;
-      Z = Z / total;
-
-      var Lng = Math.atan2(Y, X);
-      var Hyp = Math.sqrt(X * X + Y * Y);
-      var Lat = Math.atan2(Z, Hyp);
-      return [
-        parseFloat((Lng * 180) / Math.PI),
-        parseFloat((Lat * 180) / Math.PI),
-      ];
+      if (item && item.lng && item.lat) {
+        flyTo(this.viewer, Number(item.lng), Number(item.lat), 1500);
+      }
     },
     adding(){
         this.pointShow=true
-
         this.container = this.$el.querySelector('.indexMap');
-        // 监听鼠标移动事件，并更新 follower 的位置信息
         this.container.addEventListener('mousemove', e => {
             let rect = this.container.getBoundingClientRect();
             let mouseX = e.clientX - rect.left - 10;
             let mouseY = e.clientY - rect.top - 22;
-            // 设置平移和旋转样式
             this.$el.querySelector('.point').style.left = mouseX+'px'
             this.$el.querySelector('.point').style.top =mouseY+'px'
         });
     },
-    clickOn({lnglat}){
-      if (this.pointShow) {
-        this.map.remove(this.marker)
-        this.marker=[]
-        this.setPoint(lnglat)
-      }
-    },
-    setPoint(lnglat){
-        var markerContent = document.createElement("div");
-        var markerImg = document.createElement("img");
-        markerImg.src = require('@/assets/images/point.svg');
-        markerImg.setAttribute('width', '20px');
-        markerImg.setAttribute('height', '20px');
-        markerContent.appendChild(markerImg);
-        let point=new this.AMap.Marker({
-            position:[lnglat.lng,lnglat.lat],
-        })
-        point.setContent(markerContent);
-        this.marker.push(point)
-        console.log(this.map)
-        this.map.add(this.marker)
-        this.markerInfo=lnglat.lng+","+lnglat.lat
+    setPoint(lng, lat){
+        // Remove previous markers
+        this.marker.forEach(m => { if (this.viewer) this.viewer.entities.remove(m); });
+        this.marker = [];
+        let entity = addMarker(this.viewer, lng, lat, {
+          icon: require('@/assets/images/point.svg'),
+          width: 20,
+          height: 20
+        });
+        this.marker.push(entity);
+        this.markerInfo = lng + "," + lat;
     },
     confirm(){
         this.$emit("input",this.markerInfo)
         this.pointShow=false
         this.visible=false
+        if (this.pickTool) { this.pickTool.stop(); this.pickTool = null; }
     }
   }
 };

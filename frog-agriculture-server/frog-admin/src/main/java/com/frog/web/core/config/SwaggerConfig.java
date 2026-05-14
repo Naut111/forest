@@ -113,9 +113,9 @@ public class SwaggerConfig
         // 用ApiInfoBuilder进行定制
         return new ApiInfoBuilder()
                 // 设置标题
-                .title("标题：frog接口文档")
+                .title("格汭灵境智慧农业平台接口文档")
                 // 描述
-                .description("描述：青蛙农业")
+                .description("格汭灵境智慧农业平台 API")
                 // 作者信息
                 .contact(new Contact(ruoyiConfig.getName(), null, null))
                 // 版本

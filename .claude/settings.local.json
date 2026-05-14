@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mysql -h127.0.0.1 -uroot -pfrog123 frog_agriculture_os -e \"DESCRIBE agriculture_baseinfo;\")",
+      "Bash(docker exec:*)",
+      "Bash(curl -s http://localhost:8080/captchaImage)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:8080/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"admin123\"}')",
+      "Bash(pip3 install:*)",
+      "Bash(sips -s format png '/Users/hujunjie/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_yqeywwcct6rl21_d044/msg/file/2026-04/格汭德2\\(2\\)_20260206162121.ai' --out /tmp/logo_original.png)",
+      "Bash(ls -la /tmp/格汭德2*)",
+      "Bash(python3)",
+      "Bash(cp /tmp/favicon.ico /Users/hujunjie/Projects/frog-smart-agriculture/frog-agriculture-admin/public/favicon.ico)",
+      "Bash(cp /tmp/logo_full.png /Users/hujunjie/Projects/frog-smart-agriculture/frog-agriculture-admin/src/assets/logo/logo.png)",
+      "Bash(python3 -c ':*)",
+      "Bash(npm install:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/captchaImage)",
+      "Bash(ls /Users/hujunjie/Projects/frog-smart-agriculture/frog-agriculture-server/frog-agriculture/src/main/java/com/frog/agriculture/domain/*.java)",
+      "Bash(grep -l 'companyId' *.xml)",
+      "Bash(grep -c 'company_id = #{companyId}' *.xml)",
+      "Bash(python3 -c \" import sys,json d = json.load\\(sys.stdin\\) def print_menus\\(menus, indent=0\\): for m in menus: print\\(' '*indent + '- ' + m.get\\('name',''\\) + ' \\(' + m.get\\('path',''\\) + '\\)'\\) if m.get\\('children'\\): print_menus\\(m['children'], indent+1\\) print_menus\\(d.get\\('data',[]\\)\\) \")",
+      "Bash(curl -s -X POST http://localhost:8080/login -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"admin123\"}')",
+      "Bash(python3 -c \" import sys,json d = json.load\\(sys.stdin\\) def show\\(menus, indent=0\\): for m in menus: name = m.get\\('meta',{}\\).get\\('title',''\\) or m.get\\('name',''\\) print\\(' '*indent + '- ' + name + ' \\(' + m.get\\('path',''\\) + '\\)'\\) if m.get\\('children'\\): show\\(m['children'], indent+1\\) show\\(d.get\\('data',[]\\)\\) \")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8088/Workers/cesiumWorkerBootstrapper.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8088/Assets/approximateTerrainHeights.json)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8088/Widgets/widgets.css)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/profile/iot/1/2023-0811-114535.svg)"
+    ]
+  }
+}

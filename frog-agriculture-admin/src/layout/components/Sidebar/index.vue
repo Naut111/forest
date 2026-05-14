@@ -13,7 +13,7 @@
                 mode="vertical"
             >
                 <sidebar-item
-                    v-for="(route, index) in sidebarRouters"
+                    v-for="(route, index) in filteredRouters"
                     :key="route.path  + index"
                     :item="route"
                     :base-path="route.path"
@@ -34,6 +34,30 @@ export default {
     computed: {
         ...mapState(["settings"]),
         ...mapGetters(["sidebarRouters", "sidebar"]),
+        filteredRouters() {
+            // 根据当前选择的企业行业类型过滤侧边栏菜单
+            const viewAsId = sessionStorage.getItem('viewAsCompanyId')
+            const viewAsIndustry = sessionStorage.getItem('viewAsIndustryType')
+
+            // 平台视角或未选企业 → 显示所有菜单
+            if (!viewAsId || viewAsId === '0' || !viewAsIndustry) {
+                return this.sidebarRouters
+            }
+
+            // 行业→可见菜单路径映射
+            const industryMenus = {
+                agriculture: ['agriculture', 'iot', 'trace', 'emqx', 'index', '', 'credential', 'finance', 'system', 'monitor', 'tool'],
+                forestry:    ['forestry',    'iot',          'emqx', 'index', '', 'credential', 'finance', 'system', 'monitor', 'tool'],
+                livestock:   ['livestock',   'iot',          'emqx', 'index', '', 'credential', 'finance', 'system', 'monitor', 'tool'],
+            }
+            const allowedPaths = industryMenus[viewAsIndustry] || []
+            if (allowedPaths.length === 0) return this.sidebarRouters
+
+            return this.sidebarRouters.filter(route => {
+                const p = (route.path || '').replace(/^\//, '')
+                return allowedPaths.includes(p)
+            })
+        },
         activeMenu() {
             const route = this.$route;
             const { meta, path } = route;

@@ -18,10 +18,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectMachineInfoVo">
-        select machine_id, machine_code, machine_name, machine_type_id, measure_unit, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_machine_info
+        select machine_id, machine_code, machine_name, machine_type_id, measure_unit, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_machine_info
     </sql>
 
     <select id="selectMachineInfoList" parameterType="MachineInfo" resultMap="MachineInfoResult">
@@ -31,6 +32,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="machineName != null  and machineName != ''"> and machine_name like concat('%', #{machineName}, '%')</if>
             <if test="machineTypeId != null "> and machine_type_id = #{machineTypeId}</if>
 and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
     
@@ -54,6 +57,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="companyId != null">company_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="machineCode != null and machineCode != ''">#{machineCode},</if>
@@ -68,6 +72,7 @@ and del_flag = 0
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="companyId != null">#{companyId},</if>
          </trim>
     </insert>
 
@@ -86,6 +91,7 @@ and del_flag = 0
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where machine_id = #{machineId}
     </update>

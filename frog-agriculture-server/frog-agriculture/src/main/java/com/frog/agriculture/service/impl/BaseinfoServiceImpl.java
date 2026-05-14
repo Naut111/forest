@@ -8,6 +8,7 @@ import com.frog.agriculture.mapper.BaseinfoMapper;
 import com.frog.agriculture.domain.Baseinfo;
 import com.frog.agriculture.service.IBaseinfoService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 基地信息Service业务层处理
  * 
@@ -49,6 +50,7 @@ public class BaseinfoServiceImpl implements IBaseinfoService
      * @param baseinfo 基地信息
      * @return 基地信息
      */
+    @TenantScope
     @Override
     public List<Baseinfo> selectBaseinfoList(Baseinfo baseinfo)
     {

@@ -1,15 +1,28 @@
+# AI模块配置
+ai:
+  # 服务提供商: default(占位), claude, openai, ollama
+  provider: openai
+  # API Key (配置后生效)
+  apiKey: ${AI_API_KEY:sk-0e54e39ab2474c5c833a9a3042368183}
+  # API Base URL (Ollama或自定义端点，留空则用官方地址)
+  baseUrl: ${AI_BASE_URL:https://api.deepseek.com}
+  # 模型名称
+  model: ${AI_MODEL:deepseek-chat}
+  # 最大Token数
+  maxTokens: 2048
+
 # 项目相关配置
 ruoyi:
   # 名称
-  name: ruoyi
+  name: geruiling
   # 版本
   version: 3.8.0
   # 版权年份
   copyrightYear: 2021
   # 实例演示开关
-  demoEnabled: true
+  demoEnabled: false
   # 文件路径，以uploadPath结尾 示例（ Windows配置 D:/uploadPath，Linux配置 /uploadPath, Mac /Users/xxx）
-  profile: /Users/junqiao/projectCode/uploadPath
+  profile: C:/Users/ASUS/Desktop/frog-smart-agriculture/uploadPath
   # 获取ip地址开关
   addressEnabled: true
   # 验证码类型 math 数组计算 char 字符验证
@@ -212,3 +225,10 @@ sip:
   domain: 3402000000                # 由省级、市级、区级、基层编号组成，参照GB/T 2260-2007，(可保持默认)
   id: 34020000002000000001          # 同上，另外增加编号，(可保持默认)
   password: 12345678                # 监控设备接入的密码
+
+# 农业数据导入配置
+agriculture:
+  kb-platform:
+    url: ${KB_PLATFORM_URL:http://localhost:18080}
+  upload:
+    temp-dir: ${AGRICULTURE_UPLOAD_DIR:/tmp/agriculture_uploads}

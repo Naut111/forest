@@ -15,6 +15,7 @@ import com.frog.agriculture.service.ITraceCodeService;
 import com.frog.agriculture.mapper.TraceVersionMapper;
 import com.frog.agriculture.mapper.TraceSellproMapper;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 溯源码Service业务层处理
  * 
@@ -49,6 +50,7 @@ public class TraceCodeServiceImpl implements ITraceCodeService
      * @param traceCode 溯源码
      * @return 溯源码
      */
+    @TenantScope
     @Override
     public List<TraceCode> selectTraceCodeList(TraceCode traceCode)
     {

@@ -1,0 +1,62 @@
+# RAGFlow 数据集映射配置
+# 单一农业数据集方案：所有农业数据使用一个统一的 RAGFlow 知识库
+
+dataset_map:
+  # 农业数据集（统一，包含所有 40 个农业表）
+  agriculture_dataset:
+    ragflow_dataset_id: "6ca1944549b911f19c9c3269c456cc69"  # RAGFlow 中创建的知识库 ID
+    kb_namespace: "agriculture"  # KB 命名空间
+    description: "农业系统数据知识库（包含所有农业表）"
+    
+    # 支持的表列表（共 40 个，用于文档说明和参考）
+    tables:
+      # 核心农业表（24 个）
+      - agriculture_baseinfo           # 基地信息
+      - agriculture_batch_task         # 批次任务
+      - agriculture_cost_employee      # 人工成本
+      - agriculture_cost_machine       # 机械成本
+      - agriculture_cost_material      # 农资成本
+      - agriculture_crop_batch         # 作物批次
+      - agriculture_employee           # 雇员
+      - agriculture_germplasm          # 种质资源
+      - agriculture_germplasm_intro    # 种质介绍
+      - agriculture_land               # 地块
+      - agriculture_machine_info       # 机械信息
+      - agriculture_machine_type       # 机械类型
+      - agriculture_material_info      # 物料信息
+      - agriculture_material_type      # 物料类型
+      - agriculture_plant_method       # 种植方法
+      - agriculture_standard_job       # 标准作业
+      - agriculture_task_employee      # 任务人员
+      - agriculture_task_log           # 任务日志
+      - agriculture_trace_code         # 追溯码
+      - agriculture_trace_record       # 追溯记录
+      - agriculture_trace_sellpro      # 追溯销售
+      - agriculture_trace_shop         # 追溯商店
+      - agriculture_trace_staff        # 追溯人员
+      - agriculture_trace_version      # 追溯版本
+      
+      # 地块管理表（8 个）
+      - land_aerial_spray              # 航空喷洒
+      - land_attachment                # 地块附件
+      - land_plant_plan                # 种植计划
+      - land_sowing                    # 播种
+      - land_subsoiling                # 深松
+      - land_tillage                   # 整地
+      - land_tillage_fertilization     # 整地施肥
+      - land_weeding                   # 除草
+      
+      # 作物生长表（8 个）
+      - crop_growth_report_first       # 生长报告第一期
+      - crop_growth_report_first_group
+      - crop_growth_report_second      # 生长报告第二期
+      - crop_growth_report_third       # 生长报告第三期
+      - crop_growth_report_third_zone
+      - crop_growth_report_fourth      # 生长报告第四期
+      - crop_yield_record              # 产量记录
+      - crop_yield_record_zone
+
+# 默认数据集（使用农业数据集）
+default:
+  ragflow_dataset_id: "agriculture_kb_dataset"
+  kb_namespace: "agriculture"

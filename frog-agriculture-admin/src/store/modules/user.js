@@ -8,7 +8,13 @@ const user = {
     name: '',
     avatar: '',
     roles: [],
-    permissions: []
+    permissions: [],
+    companyId: null,
+    companyName: '',
+    industryType: '',
+    isPlatformAdmin: false,
+    projects: [],
+    currentProjectId: null
   },
 
   mutations: {
@@ -29,6 +35,24 @@ const user = {
     },
     SET_PERMISSIONS: (state, permissions) => {
       state.permissions = permissions
+    },
+    SET_COMPANY_ID: (state, companyId) => {
+      state.companyId = companyId
+    },
+    SET_COMPANY_NAME: (state, companyName) => {
+      state.companyName = companyName
+    },
+    SET_INDUSTRY_TYPE: (state, industryType) => {
+      state.industryType = industryType
+    },
+    SET_IS_PLATFORM_ADMIN: (state, isPlatformAdmin) => {
+      state.isPlatformAdmin = isPlatformAdmin
+    },
+    SET_PROJECTS: (state, projects) => {
+      state.projects = projects
+    },
+    SET_CURRENT_PROJECT_ID: (state, currentProjectId) => {
+      state.currentProjectId = currentProjectId
     }
   },
 
@@ -98,6 +122,11 @@ const user = {
           commit('SET_NAME', user.userName)
           commit('SET_AVATAR', avatar)
           commit('SET_USERID', user.userId)
+          commit('SET_COMPANY_ID', res.companyId || 0)
+          commit('SET_COMPANY_NAME', res.companyName || '')
+          commit('SET_INDUSTRY_TYPE', res.industryType || '')
+          commit('SET_IS_PLATFORM_ADMIN', (res.companyId === null || res.companyId === 0 || res.companyId === undefined))
+          commit('SET_PROJECTS', res.projects || [])
           resolve(res)
         }).catch(error => {
           reject(error)

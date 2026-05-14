@@ -11,6 +11,7 @@ import com.frog.agriculture.mapper.LandMapper;
 import com.frog.agriculture.domain.Land;
 import com.frog.agriculture.service.ILandService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 地块Service业务层处理
  * 
@@ -41,6 +42,7 @@ public class LandServiceImpl implements ILandService
      * @param land 地块
      * @return 地块
      */
+    @TenantScope
     @Override
     public List<Land> selectLandList(Land land)
     {
@@ -52,6 +54,7 @@ public class LandServiceImpl implements ILandService
      * @param land 地块
      * @return 地块
      */
+    @TenantScope(companyAlias = "l")
     @Override
     public List<LandCrop> selectLandCropList(LandCrop land)
     {
@@ -67,9 +70,18 @@ public class LandServiceImpl implements ILandService
     @Override
     public int insertLand(Land land)
     {
+        System.out.println("===== 新增地块 =====");
+        System.out.println("地块名称：" + land.getLandName());
+        System.out.println("地块路径：" + land.getLandPath());
+        System.out.println("地块类型：" + land.getLandType());
+        System.out.println("地块面积：" + land.getLandArea());
         land.setCreateBy(SecurityUtils.getUserId().toString());
         land.setCreateTime(DateUtils.getNowDate());
-        return landMapper.insertLand(land);
+        int result = landMapper.insertLand(land);
+        System.out.println("插入结果：" + result);
+        System.out.println("生成的地块 ID: " + land.getLandId());
+        System.out.println("===================");
+        return result;
     }
 
     /**
@@ -95,7 +107,12 @@ public class LandServiceImpl implements ILandService
     @Override
     public int deleteLandByLandIds(Long[] landIds)
     {
-        return landMapper.deleteLandByLandIds(landIds);
+        System.out.println("===== 批量删除地块 =====");
+        System.out.println("删除 ID 列表：" + java.util.Arrays.toString(landIds));
+        int result = landMapper.deleteLandByLandIds(landIds);
+        System.out.println("删除结果：" + result + " 条记录");
+        System.out.println("====================");
+        return result;
     }
 
     /**

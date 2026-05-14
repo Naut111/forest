@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 农资用量对象 agriculture_cost_material
@@ -13,7 +13,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @author xuweidong
  * @date 2023-05-24
  */
-public class CostMaterial extends BaseEntity
+public class CostMaterial extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

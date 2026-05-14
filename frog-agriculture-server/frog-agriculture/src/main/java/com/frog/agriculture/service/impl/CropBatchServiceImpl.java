@@ -17,6 +17,7 @@ import com.frog.agriculture.mapper.StandardJobMapper;
 import com.frog.agriculture.domain.CropBatch;
 import com.frog.agriculture.service.ICropBatchService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 作物批次Service业务层处理
  * 
@@ -53,6 +54,7 @@ public class CropBatchServiceImpl implements ICropBatchService
      * @param cropBatch 作物批次
      * @return 作物批次
      */
+    @TenantScope(companyAlias = "b")
     @Override
     public List<CropBatch> selectCropBatchList(CropBatch cropBatch)
     {

@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.MachineInfoMapper;
 import com.frog.agriculture.domain.MachineInfo;
 import com.frog.agriculture.service.IMachineInfoService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 机械信息Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class MachineInfoServiceImpl implements IMachineInfoService
      * @param machineInfo 机械信息
      * @return 机械信息
      */
+    @TenantScope
     @Override
     public List<MachineInfo> selectMachineInfoList(MachineInfo machineInfo)
     {

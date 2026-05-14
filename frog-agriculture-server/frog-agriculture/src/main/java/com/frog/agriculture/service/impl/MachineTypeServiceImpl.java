@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.MachineTypeMapper;
 import com.frog.agriculture.domain.MachineType;
 import com.frog.agriculture.service.IMachineTypeService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 机械类别Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class MachineTypeServiceImpl implements IMachineTypeService
      * @param machineType 机械类别
      * @return 机械类别
      */
+    @TenantScope
     @Override
     public List<MachineType> selectMachineTypeList(MachineType machineType)
     {

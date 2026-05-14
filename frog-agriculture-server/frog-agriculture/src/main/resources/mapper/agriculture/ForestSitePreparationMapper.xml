@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.ForestSitePreparationMapper">
+    
+    <resultMap type="ForestSitePreparation" id="ForestSitePreparationResult">
+        <result property="preparationId"    column="preparation_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="holeSpec"    column="hole_spec"    />
+        <result property="holeDensity"    column="hole_density"    />
+        <result property="totalHoles"    column="total_holes"    />
+        <result property="startDate"    column="start_date"    />
+        <result property="endDate"    column="end_date"    />
+        <result property="baseFertilizerType"    column="base_fertilizer_type"    />
+        <result property="baseFertilizerAmount"    column="base_fertilizer_amount"    />
+        <result property="backfillSoil"    column="backfill_soil"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="operatorPhone"    column="operator_phone"    />
+        <result property="supervisorName"    column="supervisor_name"    />
+        <result property="preparationImages"    column="preparation_images"    />
+        <result property="actualArea"    column="actual_area"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectForestSitePreparationVo">
+        select preparation_id, land_id, land_name, hole_spec, hole_density, total_holes, start_date, end_date, base_fertilizer_type, base_fertilizer_amount, backfill_soil, operator_name, operator_phone, supervisor_name, preparation_images, actual_area, remark, company_id, del_flag, create_by, create_time, update_by, update_time from forest_site_preparation
+    </sql>
+
+    <select id="selectForestSitePreparationList" parameterType="ForestSitePreparation" resultMap="ForestSitePreparationResult">
+        <include refid="selectForestSitePreparationVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="landId != null"> AND land_id = #{landId}</if>
+            <if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectForestSitePreparationById" parameterType="Long" resultMap="ForestSitePreparationResult">
+        <include refid="selectForestSitePreparationVo"/>
+        where preparation_id = #{preparationId}
+    </select>
+    
+    <select id="selectForestSitePreparationByLandId" parameterType="Long" resultMap="ForestSitePreparationResult">
+        <include refid="selectForestSitePreparationVo"/>
+        where land_id = #{landId} AND del_flag = '0'
+    </select>
+    
+    <insert id="insertForestSitePreparation" parameterType="ForestSitePreparation" useGeneratedKeys="true" keyProperty="preparationId">
+        insert into forest_site_preparation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="holeSpec != null and holeSpec != ''">hole_spec,</if>
+            <if test="holeDensity != null">hole_density,</if>
+            <if test="totalHoles != null">total_holes,</if>
+            <if test="startDate != null">start_date,</if>
+            <if test="endDate != null">end_date,</if>
+            <if test="baseFertilizerType != null and baseFertilizerType != ''">base_fertilizer_type,</if>
+            <if test="baseFertilizerAmount != null">base_fertilizer_amount,</if>
+            <if test="backfillSoil != null and backfillSoil != ''">backfill_soil,</if>
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name,</if>
+            <if test="preparationImages != null and preparationImages != ''">preparation_images,</if>
+            <if test="actualArea != null">actual_area,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="holeSpec != null and holeSpec != ''">#{holeSpec},</if>
+            <if test="holeDensity != null">#{holeDensity},</if>
+            <if test="totalHoles != null">#{totalHoles},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="baseFertilizerType != null and baseFertilizerType != ''">#{baseFertilizerType},</if>
+            <if test="baseFertilizerAmount != null">#{baseFertilizerAmount},</if>
+            <if test="backfillSoil != null and backfillSoil != ''">#{backfillSoil},</if>
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if>
+            <if test="preparationImages != null and preparationImages != ''">#{preparationImages},</if>
+            <if test="actualArea != null">#{actualArea},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateForestSitePreparation" parameterType="ForestSitePreparation">
+        update forest_site_preparation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null">land_name = #{landName},</if>
+            <if test="holeSpec != null">hole_spec = #{holeSpec},</if>
+            <if test="holeDensity != null">hole_density = #{holeDensity},</if>
+            <if test="totalHoles != null">total_holes = #{totalHoles},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="baseFertilizerType != null">base_fertilizer_type = #{baseFertilizerType},</if>
+            <if test="baseFertilizerAmount != null">base_fertilizer_amount = #{baseFertilizerAmount},</if>
+            <if test="backfillSoil != null">backfill_soil = #{backfillSoil},</if>
+            <if test="operatorName != null">operator_name = #{operatorName},</if>
+            <if test="operatorPhone != null">operator_phone = #{operatorPhone},</if>
+            <if test="supervisorName != null">supervisor_name = #{supervisorName},</if>
+            <if test="preparationImages != null">preparation_images = #{preparationImages},</if>
+            <if test="actualArea != null">actual_area = #{actualArea},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+            update_time = sysdate()
+        </trim>
+        where preparation_id = #{preparationId}
+    </update>
+
+    <delete id="deleteForestSitePreparationById" parameterType="Long">
+        update forest_site_preparation set del_flag = '2' where preparation_id = #{preparationId}
+    </delete>
+
+    <delete id="deleteForestSitePreparationByIds" parameterType="String">
+        update forest_site_preparation set del_flag = '2' where preparation_id in 
+        <foreach item="preparationId" collection="array" open="(" separator="," close=")">
+            #{preparationId}
+        </foreach>
+    </delete>
+</mapper>

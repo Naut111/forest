@@ -3,7 +3,7 @@ package com.frog.agriculture.domain;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.frog.common.annotation.Excel;
-import com.frog.common.core.domain.BaseEntity;
+import com.frog.common.core.domain.TenantEntity;
 
 /**
  * 机械类别对象 agriculture_machine_type
@@ -11,7 +11,7 @@ import com.frog.common.core.domain.BaseEntity;
  * @author kerwincui
  * @date 2023-05-24
  */
-public class MachineType extends BaseEntity
+public class MachineType extends TenantEntity
 {
     private static final long serialVersionUID = 1L;
 

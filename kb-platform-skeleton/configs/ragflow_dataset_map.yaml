@@ -1,0 +1,11 @@
+version: 1
+dataset_map:
+  ds_goa_v1:
+    ragflow_dataset_id: 49e246ae1c5f11f1919a7af60be9bfc2
+    kb_namespace: kb.goa
+  ds_platform_common_v1:
+    ragflow_dataset_id: edab2c951c1e11f188627af60be9bfc2
+    kb_namespace: kb.platform_common
+  ds_digital_economy_v1:
+    ragflow_dataset_id: f8bfeb6a1c1e11f189b97af60be9bfc2
+    kb_namespace: kb.digital_economy

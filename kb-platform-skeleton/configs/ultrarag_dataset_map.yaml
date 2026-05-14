@@ -1,0 +1,19 @@
+dataset_map:
+  ds_goa_v1:
+    ultrarag_collection_name: goa_v1
+    kb_namespace: kb.goa
+    corpus_path: /data/ultrarag/corpus/goa_v1.jsonl
+    index_command: ""
+    index_workdir: ""
+  ds_platform_common_v1:
+    ultrarag_collection_name: platform_common_v1
+    kb_namespace: kb.platform_common
+    corpus_path: /data/ultrarag/corpus/platform_common_v1.jsonl
+    index_command: ""
+    index_workdir: ""
+  ds_digital_economy_v1:
+    ultrarag_collection_name: digital_economy_v1
+    kb_namespace: kb.digital_economy
+    corpus_path: /data/ultrarag/corpus/digital_economy_v1.jsonl
+    index_command: ""
+    index_workdir: ""

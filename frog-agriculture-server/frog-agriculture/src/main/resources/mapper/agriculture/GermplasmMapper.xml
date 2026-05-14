@@ -20,10 +20,11 @@
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectGermplasmVo">
-        select germplasm_id, crop_name, crop_en_name, germplasm_name, germplasm_en_name, germplasm_img, germplasm_des, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_germplasm
+        select germplasm_id, crop_name, crop_en_name, germplasm_name, germplasm_en_name, germplasm_img, germplasm_des, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_germplasm
     </sql>
 
     <select id="selectGermplasmList" parameterType="Germplasm" resultMap="GermplasmResult">
@@ -32,6 +33,8 @@
             <if test="cropName != null  and cropName != ''"> and crop_name like concat('%', #{cropName}, '%')</if>
             <if test="germplasmName != null  and germplasmName != ''"> and germplasm_name like concat('%', #{germplasmName}, '%')</if>
             and del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
 
@@ -57,7 +60,8 @@
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null">del_flag,</if>
-        </trim>
+            <if test="companyId != null">company_id,</if>
+         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="cropName != null and cropName != ''">#{cropName},</if>
             <if test="cropEnName != null and cropEnName != ''">#{cropEnName},</if>
@@ -73,7 +77,8 @@
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null">#{delFlag},</if>
-        </trim>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
     </insert>
 
     <update id="updateGermplasm" parameterType="Germplasm">
@@ -93,6 +98,7 @@
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where germplasm_id = #{germplasmId}
     </update>

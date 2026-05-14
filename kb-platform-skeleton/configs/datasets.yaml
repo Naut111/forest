@@ -1,0 +1,43 @@
+version: 1
+datasets:
+  - dataset_id: ds_goa_v1
+    namespace: kb.goa
+    title: GOA 户外安全与训练知识库
+    source_uri: s3://kb/goa/
+    status: active
+  - dataset_id: ds_platform_common_v1
+    namespace: kb.platform_common
+    title: 平台通用制度与指南
+    source_uri: s3://kb/common/
+    status: active
+    # grants 为空 => 允许所有 tenant/space（兼容默认行为）
+    # 如需强授权：配置 grants 列表
+    # grants:
+    #   - tenant_id: t_demo
+    #     space_id: "*"   # 或指定具体 space_id
+  - dataset_id: ds_digital_economy_v1
+    namespace: kb.digital_economy
+    title: 数字经济项目与报告
+    source_uri: s3://kb/digital_economy/
+    status: active
+  - dataset_id: ds_om_metadata_v1
+    namespace: om.metadata
+    title: OpenMetadata 结构化元数据（MCP）
+    source_uri: om://metadata/
+    status: active
+  - dataset_id: ds_governance_materials
+    namespace: kb.governance
+    title: 数据治理标准规范与模板
+    source_uri: local://governance/
+    status: active
+  - dataset_id: ds_vep_gep_standards
+    namespace: kb.vep_gep
+    title: VEP/GEP核算标准与参数
+    source_uri: local://vep_gep/
+    status: active
+  - dataset_id: ds_legal_references
+    namespace: kb.legal
+    title: 法律法规与会计准则
+    source_uri: local://legal/
+    status: active
+

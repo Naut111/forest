@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.livestock.mapper.BreedBatchMapper">
+
+    <resultMap type="com.frog.livestock.domain.BreedBatch" id="BreedBatchResult">
+        <result property="batchId"    column="batch_id"    />
+        <result property="batchName"    column="batch_name"    />
+        <result property="facilityId"    column="facility_id"    />
+        <result property="breedId"    column="breed_id"    />
+        <result property="initialCount"    column="initial_count"    />
+        <result property="currentCount"    column="current_count"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="expectedOut"    column="expected_out"    />
+        <result property="batchHead"    column="batch_head"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="companyId"    column="company_id"    />
+    </resultMap>
+
+    <sql id="selectBreedBatchVo">
+        select batch_id, batch_name, facility_id, breed_id, initial_count, current_count, start_time, expected_out, batch_head, remark, status, create_by, create_time, update_by, update_time, company_id from livestock_breed_batch
+    </sql>
+
+    <select id="selectBreedBatchList" parameterType="com.frog.livestock.domain.BreedBatch" resultMap="BreedBatchResult">
+        <include refid="selectBreedBatchVo"/>
+        <where>
+            <if test="batchName != null  and batchName != ''"> and batch_name like concat('%', #{batchName}, '%')</if>
+            <if test="facilityId != null"> and facility_id = #{facilityId}</if>
+            <if test="breedId != null"> and breed_id = #{breedId}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            ${params.tenantScope}
+        </where>
+    </select>
+
+    <select id="selectBreedBatchByBatchId" parameterType="Long" resultMap="BreedBatchResult">
+        <include refid="selectBreedBatchVo"/>
+        where batch_id = #{batchId}
+    </select>
+
+    <insert id="insertBreedBatch" parameterType="com.frog.livestock.domain.BreedBatch" useGeneratedKeys="true" keyProperty="batchId">
+        insert into livestock_breed_batch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchName != null and batchName != ''">batch_name,</if>
+            <if test="facilityId != null">facility_id,</if>
+            <if test="breedId != null">breed_id,</if>
+            <if test="initialCount != null">initial_count,</if>
+            <if test="currentCount != null">current_count,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="expectedOut != null">expected_out,</if>
+            <if test="batchHead != null">batch_head,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchName != null and batchName != ''">#{batchName},</if>
+            <if test="facilityId != null">#{facilityId},</if>
+            <if test="breedId != null">#{breedId},</if>
+            <if test="initialCount != null">#{initialCount},</if>
+            <if test="currentCount != null">#{currentCount},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="expectedOut != null">#{expectedOut},</if>
+            <if test="batchHead != null">#{batchHead},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBreedBatch" parameterType="com.frog.livestock.domain.BreedBatch">
+        update livestock_breed_batch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchName != null and batchName != ''">batch_name = #{batchName},</if>
+            <if test="facilityId != null">facility_id = #{facilityId},</if>
+            <if test="breedId != null">breed_id = #{breedId},</if>
+            <if test="initialCount != null">initial_count = #{initialCount},</if>
+            <if test="currentCount != null">current_count = #{currentCount},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="expectedOut != null">expected_out = #{expectedOut},</if>
+            <if test="batchHead != null">batch_head = #{batchHead},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+        </trim>
+        where batch_id = #{batchId}
+    </update>
+
+    <delete id="deleteBreedBatchByBatchId" parameterType="Long">
+        delete from livestock_breed_batch where batch_id = #{batchId}
+    </delete>
+
+    <delete id="deleteBreedBatchByBatchIds" parameterType="String">
+        delete from livestock_breed_batch where batch_id in
+        <foreach item="batchId" collection="array" open="(" separator="," close=")">
+            #{batchId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,793 @@
+openapi: 3.0.3
+info:
+  title: KB Service API
+  version: "1.0.0"
+  description: Minimal API contract for kb.search used by geo-agent-runtime.
+servers:
+  - url: http://127.0.0.1:18080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /api/kb/files:upload:
+    post:
+      summary: Upload a file and enqueue ingest
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                dataset_id:
+                  type: string
+                folder_id:
+                  type: string
+                tag_ids:
+                  type: string
+                attributes:
+                  type: string
+                  description: JSON object string, e.g. {"region":"shanghai"}
+                conflict:
+                  type: string
+                  enum: [skip, overwrite, rename]
+                ingest_engine:
+                  type: string
+                  enum: [ragflow, ultrarag]
+      responses:
+        "200":
+          description: Enqueued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResponse"
+        "400":
+          description: Invalid request
+  /api/kb/files/{file_id}:
+    get:
+      summary: Get file details
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: File details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FileDetailResponse"
+        "404":
+          description: Not found
+  /api/kb/files/{file_id}:reingest:
+    post:
+      summary: Reingest latest file version
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: engine
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [ragflow, ultrarag]
+      responses:
+        "200":
+          description: Job created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReingestResponse"
+        "404":
+          description: Not found
+  /api/kb/files/{file_id}:set_attributes:
+    post:
+      summary: Set file attributes
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - attributes
+              properties:
+                attributes:
+                  type: object
+                  additionalProperties:
+                    type: string
+                mode:
+                  type: string
+                  enum: [merge, replace]
+                  default: replace
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FileAttributesResponse"
+        "404":
+          description: Not found
+  /api/kb/files/{file_id}:status:
+    get:
+      summary: Get file status
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: file_version_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: version
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Status detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FileStatusResponse"
+        "404":
+          description: Not found
+  /api/kb/files:status:
+    post:
+      summary: List file statuses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FileStatusListRequest"
+      responses:
+        "200":
+          description: Status list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FileStatusListResponse"
+        "400":
+          description: Invalid request
+  /api/kb/ingest_jobs/{job_id}:status:
+    get:
+      summary: Get job status
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Job status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobStatusResponse"
+        "404":
+          description: Not found
+  /api/kb/ingest_jobs:status:
+    post:
+      summary: List job statuses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobStatusListRequest"
+      responses:
+        "200":
+          description: Job status list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobStatusListResponse"
+        "400":
+          description: Invalid request
+  /kb/search:
+    post:
+      summary: Search knowledge base
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchRequest"
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+        "400":
+          description: Invalid request
+        "500":
+          description: Internal error
+components:
+  schemas:
+    SearchRequest:
+      type: object
+      required:
+        - query
+        - dataset_ids
+        - sources
+      properties:
+        query:
+          type: string
+          minLength: 1
+          description: User question or query text.
+        dataset_ids:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          description: Dataset allowlist enforced by the KB service.
+        sources:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            enum: [ragflow, mcp, ultrarag]
+          description: Required sources to query. Use ragflow/ultrarag for documents, mcp for metadata.
+        topk:
+          type: integer
+          minimum: 1
+          default: 5
+        min_score:
+          type: number
+          minimum: 0
+          maximum: 1
+          default: 0.2
+        include_quote:
+          type: boolean
+          default: false
+        quote_max_chars:
+          type: integer
+          minimum: 20
+          default: 120
+        attribute_filters:
+          type: object
+          additionalProperties:
+            type: string
+        conversation_history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConversationTurn"
+          description: Optional conversation history for coreference resolution.
+    SearchItem:
+      type: object
+      required:
+        - source
+        - kb_namespace
+        - dataset_id
+        - doc_id
+        - chunk_id
+        - score
+      properties:
+        source:
+          type: string
+          enum: [ragflow, mcp, ultrarag]
+        kb_namespace:
+          type: string
+        dataset_id:
+          type: string
+        doc_id:
+          type: string
+        chunk_id:
+          type: string
+        score:
+          type: number
+        title:
+          type: string
+        uri:
+          type: string
+        quote:
+          type: string
+        hash:
+          type: string
+        entity_type:
+          type: string
+        fqn:
+          type: string
+        payload:
+          type: object
+    SearchResponse:
+      type: object
+      required:
+        - items
+        - error
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SearchItem"
+        error:
+          type: string
+        meta:
+          $ref: "#/components/schemas/SearchMeta"
+    SearchMeta:
+      type: object
+      properties:
+        ragflow:
+          $ref: "#/components/schemas/RagflowMeta"
+        ultrarag:
+          $ref: "#/components/schemas/UltraRagMeta"
+        mcp:
+          $ref: "#/components/schemas/McpMeta"
+        merge:
+          $ref: "#/components/schemas/MergeMeta"
+        conversation:
+          type: object
+          properties:
+            applied:
+              type: boolean
+            strategy:
+              type: string
+            original:
+              type: string
+            contextualized:
+              type: string
+        query_rewrite:
+          type: object
+          properties:
+            original:
+              type: string
+            rewritten:
+              type: string
+            strategies:
+              type: array
+              items:
+                type: string
+            changed:
+              type: boolean
+        rerank:
+          type: object
+          properties:
+            strategy:
+              type: string
+            model:
+              type: string
+            elapsed_ms:
+              type: integer
+        grounding:
+          type: object
+          properties:
+            score:
+              type: number
+            grounded:
+              type: integer
+            weak:
+              type: integer
+            unsupported:
+              type: integer
+            total:
+              type: integer
+        pipeline:
+          type: object
+          properties:
+            id:
+              type: string
+            description:
+              type: string
+        audit:
+          type: object
+          properties:
+            request_id:
+              type: string
+            actor:
+              type: string
+            tenant_id:
+              type: string
+            space_id:
+              type: string
+            trace_id:
+              type: string
+    UltraRagMeta:
+      type: object
+      properties:
+        elapsed_ms:
+          type: integer
+        dataset_count:
+          type: object
+          properties:
+            requested:
+              type: integer
+            mapped:
+              type: integer
+        request:
+          type: object
+          properties:
+            topk:
+              type: integer
+            min_score:
+              type: number
+            include_quote:
+              type: boolean
+        counts:
+          type: object
+          properties:
+            raw:
+              type: integer
+            returned:
+              type: integer
+        scores:
+          $ref: "#/components/schemas/ScoreStats"
+        warnings:
+          type: array
+          items:
+            type: string
+    RagflowMeta:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum: [retrieval, dataset_search]
+        elapsed_ms:
+          type: integer
+        dataset_count:
+          type: object
+          properties:
+            requested:
+              type: integer
+            mapped:
+              type: integer
+        request:
+          type: object
+          properties:
+            topk:
+              type: integer
+            min_score:
+              type: number
+            include_quote:
+              type: boolean
+        counts:
+          type: object
+          properties:
+            raw:
+              type: integer
+            returned:
+              type: integer
+            raw_per_dataset:
+              type: object
+              additionalProperties:
+                type: integer
+            returned_per_dataset:
+              type: object
+              additionalProperties:
+                type: integer
+            per_dataset:
+              type: object
+              additionalProperties:
+                type: object
+        scores:
+          $ref: "#/components/schemas/ScoreStats"
+    McpMeta:
+      type: object
+      properties:
+        totalFound:
+          type: integer
+        returnedCount:
+          type: integer
+        query:
+          type: string
+        hasMore:
+          type: boolean
+        message:
+          type: string
+        aggregations:
+          type: object
+        quality:
+          type: object
+          properties:
+            elapsed_ms:
+              type: integer
+            returned_count:
+              type: integer
+            enriched_count:
+              type: integer
+            scores:
+              $ref: "#/components/schemas/ScoreStats"
+        request:
+          type: object
+          properties:
+            topk:
+              type: integer
+            include_quote:
+              type: boolean
+    MergeMeta:
+      type: object
+      properties:
+        elapsed_ms:
+          type: integer
+        sources:
+          type: array
+          items:
+            type: string
+        pre_merge_count:
+          type: integer
+        filtered_count:
+          type: integer
+        returned_count:
+          type: integer
+        error_count:
+          type: integer
+        scores:
+          $ref: "#/components/schemas/ScoreStats"
+    ConversationTurn:
+      type: object
+      required:
+        - role
+        - content
+      properties:
+        role:
+          type: string
+          description: "user or assistant"
+        content:
+          type: string
+          minLength: 1
+    ScoreStats:
+      type: object
+      properties:
+        min:
+          type: number
+        max:
+          type: number
+        avg:
+          type: number
+    UploadResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        file_id:
+          type: string
+        file_version_id:
+          type: string
+        job_id:
+          type: string
+        dataset_id:
+          type: string
+        sha256:
+          type: string
+        size_bytes:
+          type: integer
+        storage_path:
+          type: string
+    FileSchema:
+      type: object
+      properties:
+        file_id:
+          type: string
+        tenant_id:
+          type: string
+        space_id:
+          type: string
+        folder_id:
+          type: string
+        original_name:
+          type: string
+        ext:
+          type: string
+        size_bytes:
+          type: integer
+        sha256:
+          type: string
+        storage_path:
+          type: string
+        is_deleted:
+          type: boolean
+        created_by:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        tag_ids:
+          type: array
+          items:
+            type: string
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+    FileVersionSchema:
+      type: object
+      properties:
+        file_version_id:
+          type: string
+        tenant_id:
+          type: string
+        space_id:
+          type: string
+        file_id:
+          type: string
+        version:
+          type: integer
+        dataset_id:
+          type: string
+        sha256:
+          type: string
+        storage_path:
+          type: string
+        ingest_engine:
+          type: string
+        status:
+          type: string
+        error:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    FileDetailResponse:
+      type: object
+      properties:
+        file:
+          $ref: "#/components/schemas/FileSchema"
+        versions:
+          type: array
+          items:
+            $ref: "#/components/schemas/FileVersionSchema"
+    ReingestResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        job_id:
+          type: string
+        file_version_id:
+          type: string
+    FileAttributesResponse:
+      type: object
+      properties:
+        file_id:
+          type: string
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+        mode:
+          type: string
+          enum: [merge, replace]
+    IngestJobSchema:
+      type: object
+      properties:
+        job_id:
+          type: string
+        status:
+          type: string
+        job_type:
+          type: string
+        dataset_id:
+          type: string
+        ingest_engine:
+          type: string
+        attempts:
+          type: integer
+        next_run_at:
+          type: string
+          format: date-time
+        last_error:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    FileStatusResponse:
+      type: object
+      properties:
+        file_id:
+          type: string
+        file_version_id:
+          type: string
+        version:
+          type: integer
+        status:
+          type: string
+        ingest_engine:
+          type: string
+        dataset_id:
+          type: string
+        original_name:
+          type: string
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+        updated_at:
+          type: string
+          format: date-time
+        job:
+          $ref: "#/components/schemas/IngestJobSchema"
+    JobStatusResponse:
+      type: object
+      properties:
+        job:
+          $ref: "#/components/schemas/IngestJobSchema"
+        file:
+          $ref: "#/components/schemas/FileSchema"
+        file_version:
+          $ref: "#/components/schemas/FileVersionSchema"
+    JobStatusListRequest:
+      type: object
+      required:
+        - job_ids
+      properties:
+        job_ids:
+          type: array
+          items:
+            type: string
+    JobStatusListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/JobStatusResponse"
+        missing_job_ids:
+          type: array
+          items:
+            type: string
+    FileStatusListRequest:
+      type: object
+      required:
+        - file_ids
+      properties:
+        file_ids:
+          type: array
+          items:
+            type: string
+        include_job:
+          type: boolean
+          default: true
+    FileStatusListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FileStatusResponse"
+        missing_file_ids:
+          type: array
+          items:
+            type: string
+

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.forestry.mapper.ForestryTaskMapper">
+
+    <resultMap type="ForestryTask" id="ForestryTaskResult">
+        <result property="taskId"    column="task_id"    />
+        <result property="batchId"    column="batch_id"    />
+        <result property="taskName"    column="task_name"    />
+        <result property="taskType"    column="task_type"    />
+        <result property="taskHead"    column="task_head"    />
+        <result property="planStart"    column="plan_start"    />
+        <result property="planFinish"    column="plan_finish"    />
+        <result property="actualStart"    column="actual_start"    />
+        <result property="actualFinish"    column="actual_finish"    />
+        <result property="workArea"    column="work_area"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="companyId"    column="company_id"    />
+    </resultMap>
+
+    <sql id="selectForestryTaskVo">
+        select task_id, batch_id, task_name, task_type, task_head, plan_start, plan_finish, actual_start, actual_finish, work_area, remark, status, create_by, create_time, update_by, update_time, company_id from forestry_task
+    </sql>
+
+    <select id="selectForestryTaskList" parameterType="ForestryTask" resultMap="ForestryTaskResult">
+        <include refid="selectForestryTaskVo"/>
+        <where>
+            <if test="batchId != null "> and batch_id = #{batchId}</if>
+            <if test="taskName != null  and taskName != ''"> and task_name like concat('%', #{taskName}, '%')</if>
+            <if test="taskType != null  and taskType != ''"> and task_type = #{taskType}</if>
+            <if test="taskHead != null "> and task_head = #{taskHead}</if>
+            <if test="planStart != null "> and plan_start = #{planStart}</if>
+            <if test="planFinish != null "> and plan_finish = #{planFinish}</if>
+            <if test="actualStart != null "> and actual_start = #{actualStart}</if>
+            <if test="actualFinish != null "> and actual_finish = #{actualFinish}</if>
+            <if test="workArea != null "> and work_area = #{workArea}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+
+            ${params.tenantScope}
+        </where>
+    </select>
+
+    <select id="selectForestryTaskByTaskId" parameterType="Long" resultMap="ForestryTaskResult">
+        <include refid="selectForestryTaskVo"/>
+        where task_id = #{taskId}
+    </select>
+
+    <insert id="insertForestryTask" parameterType="ForestryTask" useGeneratedKeys="true" keyProperty="taskId">
+        insert into forestry_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">batch_id,</if>
+            <if test="taskName != null and taskName != ''">task_name,</if>
+            <if test="taskType != null and taskType != ''">task_type,</if>
+            <if test="taskHead != null">task_head,</if>
+            <if test="planStart != null">plan_start,</if>
+            <if test="planFinish != null">plan_finish,</if>
+            <if test="actualStart != null">actual_start,</if>
+            <if test="actualFinish != null">actual_finish,</if>
+            <if test="workArea != null">work_area,</if>
+            <if test="remark != null">remark,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">#{batchId},</if>
+            <if test="taskName != null and taskName != ''">#{taskName},</if>
+            <if test="taskType != null and taskType != ''">#{taskType},</if>
+            <if test="taskHead != null">#{taskHead},</if>
+            <if test="planStart != null">#{planStart},</if>
+            <if test="planFinish != null">#{planFinish},</if>
+            <if test="actualStart != null">#{actualStart},</if>
+            <if test="actualFinish != null">#{actualFinish},</if>
+            <if test="workArea != null">#{workArea},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateForestryTask" parameterType="ForestryTask">
+        update forestry_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchId != null">batch_id = #{batchId},</if>
+            <if test="taskName != null and taskName != ''">task_name = #{taskName},</if>
+            <if test="taskType != null and taskType != ''">task_type = #{taskType},</if>
+            <if test="taskHead != null">task_head = #{taskHead},</if>
+            <if test="planStart != null">plan_start = #{planStart},</if>
+            <if test="planFinish != null">plan_finish = #{planFinish},</if>
+            <if test="actualStart != null">actual_start = #{actualStart},</if>
+            <if test="actualFinish != null">actual_finish = #{actualFinish},</if>
+            <if test="workArea != null">work_area = #{workArea},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteForestryTaskByTaskId" parameterType="Long">
+        delete from forestry_task where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteForestryTaskByTaskIds" parameterType="String">
+        delete from forestry_task where task_id in
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+</mapper>

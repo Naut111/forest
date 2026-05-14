@@ -9,6 +9,7 @@ import com.frog.agriculture.mapper.CostMachineMapper;
 import com.frog.agriculture.domain.CostMachine;
 import com.frog.agriculture.service.ICostMachineService;
 
+import com.frog.common.annotation.TenantScope;
 /**
  * 机械工时Service业务层处理
  * 
@@ -39,6 +40,7 @@ public class CostMachineServiceImpl implements ICostMachineService
      * @param costMachine 机械工时
      * @return 机械工时
      */
+    @TenantScope
     @Override
     public List<CostMachine> selectCostMachineList(CostMachine costMachine)
     {

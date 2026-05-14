@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.system.mapper.SysCompanyMapper">
+
+	<resultMap type="SysCompany" id="SysCompanyResult">
+		<id     property="companyId"         column="company_id"         />
+		<result property="companyName"       column="company_name"       />
+		<result property="companyShortName"  column="company_short_name" />
+		<result property="companyCode"       column="company_code"       />
+		<result property="industryType"      column="industry_type"      />
+		<result property="companyLogo"       column="company_logo"       />
+		<result property="legalPerson"       column="legal_person"       />
+		<result property="creditCode"        column="credit_code"        />
+		<result property="businessLicense"   column="business_license"   />
+		<result property="contactPerson"     column="contact_person"     />
+		<result property="contactPhone"      column="contact_phone"      />
+		<result property="contactEmail"      column="contact_email"      />
+		<result property="province"          column="province"           />
+		<result property="city"              column="city"               />
+		<result property="district"          column="district"           />
+		<result property="address"           column="address"            />
+		<result property="companyStatus"     column="company_status"     />
+		<result property="expireTime"        column="expire_time"        />
+		<result property="orderNum"          column="order_num"          />
+		<result property="delFlag"           column="del_flag"           />
+		<result property="createBy"          column="create_by"          />
+		<result property="createTime"        column="create_time"        />
+		<result property="updateBy"          column="update_by"          />
+		<result property="updateTime"        column="update_time"        />
+		<result property="remark"            column="remark"             />
+	</resultMap>
+
+	<sql id="selectCompanyVo">
+        select company_id, company_name, company_short_name, company_code, industry_type, company_logo,
+               legal_person, credit_code, business_license, contact_person, contact_phone, contact_email,
+               province, city, district, address, company_status, expire_time, order_num, del_flag,
+               create_by, create_time, update_by, update_time, remark
+		from sys_company
+    </sql>
+
+	<select id="selectCompanyList" parameterType="SysCompany" resultMap="SysCompanyResult">
+	    <include refid="selectCompanyVo"/>
+		<where>
+			<if test="companyName != null and companyName != ''">
+				AND company_name like concat('%', #{companyName}, '%')
+			</if>
+			<if test="companyCode != null and companyCode != ''">
+				AND company_code like concat('%', #{companyCode}, '%')
+			</if>
+			<if test="companyStatus != null and companyStatus != ''">
+				AND company_status = #{companyStatus}
+			</if>
+			<if test="contactPerson != null and contactPerson != ''">
+				AND contact_person like concat('%', #{contactPerson}, '%')
+			</if>
+			<if test="contactPhone != null and contactPhone != ''">
+				AND contact_phone like concat('%', #{contactPhone}, '%')
+			</if>
+			<if test="industryType != null and industryType != ''">
+				AND industry_type = #{industryType}
+			</if>
+		</where>
+		order by order_num
+	</select>
+
+	<select id="selectCompanyById" parameterType="Long" resultMap="SysCompanyResult">
+		<include refid="selectCompanyVo"/>
+		where company_id = #{companyId}
+	</select>
+
+	<select id="selectCompanyByCode" parameterType="String" resultMap="SysCompanyResult">
+		<include refid="selectCompanyVo"/>
+		where company_code = #{companyCode} limit 1
+	</select>
+
+	<insert id="insertCompany" parameterType="SysCompany" useGeneratedKeys="true" keyProperty="companyId">
+ 		insert into sys_company(
+ 			<if test="companyId != null and companyId != 0">company_id,</if>
+ 			<if test="companyName != null and companyName != ''">company_name,</if>
+ 			<if test="companyShortName != null and companyShortName != ''">company_short_name,</if>
+ 			<if test="companyCode != null and companyCode != ''">company_code,</if>
+ 			<if test="industryType != null and industryType != ''">industry_type,</if>
+ 			<if test="companyLogo != null and companyLogo != ''">company_logo,</if>
+ 			<if test="legalPerson != null and legalPerson != ''">legal_person,</if>
+ 			<if test="creditCode != null and creditCode != ''">credit_code,</if>
+ 			<if test="businessLicense != null and businessLicense != ''">business_license,</if>
+ 			<if test="contactPerson != null and contactPerson != ''">contact_person,</if>
+ 			<if test="contactPhone != null and contactPhone != ''">contact_phone,</if>
+ 			<if test="contactEmail != null and contactEmail != ''">contact_email,</if>
+ 			<if test="province != null and province != ''">province,</if>
+ 			<if test="city != null and city != ''">city,</if>
+ 			<if test="district != null and district != ''">district,</if>
+ 			<if test="address != null and address != ''">address,</if>
+ 			<if test="companyStatus != null and companyStatus != ''">company_status,</if>
+ 			<if test="expireTime != null">expire_time,</if>
+ 			<if test="orderNum != null">order_num,</if>
+ 			<if test="delFlag != null and delFlag != ''">del_flag,</if>
+ 			<if test="remark != null and remark != ''">remark,</if>
+ 			<if test="createBy != null and createBy != ''">create_by,</if>
+ 			create_time
+ 		)values(
+ 			<if test="companyId != null and companyId != 0">#{companyId},</if>
+ 			<if test="companyName != null and companyName != ''">#{companyName},</if>
+ 			<if test="companyShortName != null and companyShortName != ''">#{companyShortName},</if>
+ 			<if test="companyCode != null and companyCode != ''">#{companyCode},</if>
+ 			<if test="industryType != null and industryType != ''">#{industryType},</if>
+ 			<if test="companyLogo != null and companyLogo != ''">#{companyLogo},</if>
+ 			<if test="legalPerson != null and legalPerson != ''">#{legalPerson},</if>
+ 			<if test="creditCode != null and creditCode != ''">#{creditCode},</if>
+ 			<if test="businessLicense != null and businessLicense != ''">#{businessLicense},</if>
+ 			<if test="contactPerson != null and contactPerson != ''">#{contactPerson},</if>
+ 			<if test="contactPhone != null and contactPhone != ''">#{contactPhone},</if>
+ 			<if test="contactEmail != null and contactEmail != ''">#{contactEmail},</if>
+ 			<if test="province != null and province != ''">#{province},</if>
+ 			<if test="city != null and city != ''">#{city},</if>
+ 			<if test="district != null and district != ''">#{district},</if>
+ 			<if test="address != null and address != ''">#{address},</if>
+ 			<if test="companyStatus != null and companyStatus != ''">#{companyStatus},</if>
+ 			<if test="expireTime != null">#{expireTime},</if>
+ 			<if test="orderNum != null">#{orderNum},</if>
+ 			<if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+ 			<if test="remark != null and remark != ''">#{remark},</if>
+ 			<if test="createBy != null and createBy != ''">#{createBy},</if>
+ 			sysdate()
+ 		)
+	</insert>
+
+	<update id="updateCompany" parameterType="SysCompany">
+ 		update sys_company
+ 		<set>
+ 			<if test="companyName != null and companyName != ''">company_name = #{companyName},</if>
+ 			<if test="companyShortName != null and companyShortName != ''">company_short_name = #{companyShortName},</if>
+ 			<if test="companyCode != null and companyCode != ''">company_code = #{companyCode},</if>
+ 			<if test="industryType != null and industryType != ''">industry_type = #{industryType},</if>
+ 			<if test="companyLogo != null">company_logo = #{companyLogo},</if>
+ 			<if test="legalPerson != null">legal_person = #{legalPerson},</if>
+ 			<if test="creditCode != null">credit_code = #{creditCode},</if>
+ 			<if test="businessLicense != null">business_license = #{businessLicense},</if>
+ 			<if test="contactPerson != null">contact_person = #{contactPerson},</if>
+ 			<if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+ 			<if test="contactEmail != null">contact_email = #{contactEmail},</if>
+ 			<if test="province != null">province = #{province},</if>
+ 			<if test="city != null">city = #{city},</if>
+ 			<if test="district != null">district = #{district},</if>
+ 			<if test="address != null">address = #{address},</if>
+ 			<if test="companyStatus != null and companyStatus != ''">company_status = #{companyStatus},</if>
+ 			<if test="expireTime != null">expire_time = #{expireTime},</if>
+ 			<if test="orderNum != null">order_num = #{orderNum},</if>
+ 			<if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+ 			<if test="remark != null">remark = #{remark},</if>
+ 			<if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+ 			update_time = sysdate()
+ 		</set>
+ 		where company_id = #{companyId}
+	</update>
+
+	<delete id="deleteCompanyByIds" parameterType="Long">
+ 		delete from sys_company where company_id in
+ 		<foreach collection="array" item="companyId" open="(" separator="," close=")">
+ 			#{companyId}
+        </foreach>
+ 	</delete>
+
+</mapper>

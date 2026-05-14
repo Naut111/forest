@@ -1,0 +1,11 @@
+version: 1
+namespaces:
+  - name: kb.goa
+    description: GOA 户外安全、训练负荷与急救分流知识库
+  - name: kb.platform_common
+    description: 通用知识库（制度/通用流程/平台说明）
+  - name: kb.digital_economy
+    description: 数字经济领域知识库（数据产品与资产价值）
+  - name: om.metadata
+    description: 结构化元数据知识库（OpenMetadata MCP）
+

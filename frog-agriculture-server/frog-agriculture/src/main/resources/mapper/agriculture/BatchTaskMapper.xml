@@ -29,10 +29,11 @@
         <result property="landName"  column="land_name"/>
         <result property="batchName"  column="batch_name"/>
         <result property="taskHead"  column="task_head"/>
+            <result property="companyId"    column="company_id"    />
     </resultMap>
 
     <sql id="selectBatchTaskVo">
-        select task_id, batch_id, task_name, plan_start, plan_finish, actual_start, actual_finish, task_detail, task_images, task_videos, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag from agriculture_batch_task
+        select task_id, batch_id, task_name, plan_start, plan_finish, actual_start, actual_finish, task_detail, task_images, task_videos, remark, status, order_num, create_by, create_time, update_by, update_time, del_flag, company_id from agriculture_batch_task
     </sql>
 
     <select id="selectBatchTaskList" parameterType="BatchTask" resultMap="BatchTaskResult">
@@ -51,6 +52,8 @@
             <if test="status != null  and status != ''"> and t.status = #{status}</if>
             <if test="orderNum != null "> and t.order_num = #{orderNum}</if>
             and t.del_flag = 0
+        
+            ${params.tenantScope}
         </where>
     </select>
 
@@ -93,7 +96,8 @@
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null and delFlag != ''">del_flag,</if>
-        </trim>
+            <if test="companyId != null">company_id,</if>
+         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="batchId != null">#{batchId},</if>
             <if test="taskHead != null">#{taskHead},</if>
@@ -113,7 +117,8 @@
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
-        </trim>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
     </insert>
 
     <update id="updateBatchTask" parameterType="BatchTask">
@@ -136,6 +141,7 @@
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
         </trim>
         where task_id = #{taskId}
     </update>
